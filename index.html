@@ -74,6 +74,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 30%;
       display: block;
     }
 
@@ -141,6 +142,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 35%;
+      transform: scale(1.08);
       display: block;
     }
 
@@ -158,7 +161,11 @@
       color: var(--text-muted); font-size: 13px; overflow: hidden;
     }
     .about-photo img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
     }
     .about-text p { color: var(--text-muted); margin-bottom: 14px; font-size: 16px; }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -291,7 +298,6 @@
   <header>
     <div class="container header-inner">
       <a href="#inicio" class="brand">
-        <!-- LOGO NO TOPO: se tiver a logo separada, troque perfil.jpeg por logo.png -->
         <span class="brand-mark">
           <img src="perfil.jpeg" alt="Gaby Desiree" />
         </span>
@@ -328,7 +334,7 @@
         </div>
       </div>
 
-      <!-- FOTO PRINCIPAL (perfil.jpeg) -->
+      <!-- FOTO PRINCIPAL -->
       <div class="hero-visual" aria-label="Foto da Gaby Desiree">
         <img src="perfil.jpeg" alt="Gaby Desiree — Estética e Beleza" />
       </div>
@@ -343,7 +349,6 @@
       <p class="section-subtitle">Cuidado e técnica em cada detalhe</p>
       <div class="about-grid">
         <div class="about-photo">
-          <!-- Se quiser outra foto na seção Sobre, troque o src abaixo -->
           <img src="perfil.jpeg" alt="Gaby Desiree" />
         </div>
         <div class="about-text">
