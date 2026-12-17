@@ -57,12 +57,26 @@
     }
     .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+
+    /* LOGO NO HEADER */
     .brand-mark {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1.5px solid var(--gold); display: grid; place-items: center;
-      font-family: var(--font-title); font-weight: bold; font-size: 15px;
-      color: var(--gold); background: var(--surface);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      flex-shrink: 0;
     }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .brand-name { font-family: var(--font-title); font-size: 18px; letter-spacing: 1px; }
     .brand-name span { color: var(--pink); }
     nav ul { display: flex; gap: 22px; list-style: none; }
@@ -110,12 +124,25 @@
     h1 span { color: var(--gold); }
     .hero p { color: var(--text-muted); font-size: 17px; max-width: 480px; margin-bottom: 28px; }
     .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* FOTO DA HERO */
     .hero-visual {
-      aspect-ratio: 1/1; border-radius: 50%; border: 1px solid var(--gold);
-      display: grid; place-items: center; position: relative;
-      background: var(--surface); overflow: hidden;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: grid;
+      place-items: center;
+      position: relative;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 0 0 8px var(--gold-soft);
     }
-    .hero-visual::after { content: "Foto em destaque aqui"; color: var(--text-muted); font-size: 13px; letter-spacing: 1px; }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
     /* SECTIONS */
     section { padding: 64px 0; }
@@ -128,7 +155,10 @@
     .about-photo {
       aspect-ratio: 4/5; border-radius: var(--radius); background: var(--surface);
       border: 1px solid var(--gold); display: grid; place-items: center;
-      color: var(--text-muted); font-size: 13px;
+      color: var(--text-muted); font-size: 13px; overflow: hidden;
+    }
+    .about-photo img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
     }
     .about-text p { color: var(--text-muted); margin-bottom: 14px; font-size: 16px; }
     .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
@@ -203,7 +233,9 @@
       aspect-ratio: 1/1; border-radius: var(--radius); background: var(--surface);
       border: 1px solid var(--border); display: grid; place-items: center;
       color: var(--text-muted); font-size: 13px; transition: border-color 0.25s;
+      overflow: hidden;
     }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gallery-item:hover { border-color: var(--pink); }
 
     /* FAQ */
@@ -259,7 +291,10 @@
   <header>
     <div class="container header-inner">
       <a href="#inicio" class="brand">
-        <span class="brand-mark">GD</span>
+        <!-- LOGO NO TOPO: se tiver a logo separada, troque perfil.jpeg por logo.png -->
+        <span class="brand-mark">
+          <img src="perfil.jpeg" alt="Gaby Desiree" />
+        </span>
         <span class="brand-name">Gaby <span>Desiree</span></span>
       </a>
       <nav aria-label="Navegação principal">
@@ -292,7 +327,11 @@
           <a href="#servicos" class="btn btn-outline">Ver serviços e valores</a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Espaço para foto em destaque"></div>
+
+      <!-- FOTO PRINCIPAL (perfil.jpeg) -->
+      <div class="hero-visual" aria-label="Foto da Gaby Desiree">
+        <img src="perfil.jpeg" alt="Gaby Desiree — Estética e Beleza" />
+      </div>
     </div>
   </section>
 
@@ -303,7 +342,10 @@
       <h2 class="section-title">Sobre a Gaby</h2>
       <p class="section-subtitle">Cuidado e técnica em cada detalhe</p>
       <div class="about-grid">
-        <div class="about-photo">Foto da Gaby aqui</div>
+        <div class="about-photo">
+          <!-- Se quiser outra foto na seção Sobre, troque o src abaixo -->
+          <img src="perfil.jpeg" alt="Gaby Desiree" />
+        </div>
         <div class="about-text">
           <p>Olá, eu sou a Gaby Desiree, profissional de estética e beleza. Meu trabalho é realçar a sua beleza natural com técnica, cuidado e atenção aos detalhes.</p>
           <p>Cada pessoa é única — por isso cada procedimento é pensado de acordo com o seu estilo. Atendimento com hora marcada, no salão ou em domicílio.</p>
