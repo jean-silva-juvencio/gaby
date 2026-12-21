@@ -71,6 +71,16 @@
 
     .header-actions { display: flex; align-items: center; gap: 10px; }
 
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--gold); color: var(--gold);
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
     .theme-toggle {
       width: 40px; height: 40px; border-radius: 50%;
       border: 1px solid var(--border);
@@ -115,7 +125,7 @@
       position: absolute;
       top: 68px;
       right: 20px;
-      width: 230px;
+      width: 240px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -124,10 +134,11 @@
       display: none;
       flex-direction: column;
       gap: 4px;
-      z-index: 105;
+      z-index: 9999;
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
+      display: block;
       text-decoration: none;
       color: var(--text-muted);
       font-size: 14px;
@@ -338,6 +349,7 @@
     /* RESPONSIVO */
     @media (max-width: 760px) {
       .hamburger { display: flex; }
+      .back-btn { display: none; }
     }
     @media (max-width: 520px) {
       .player { padding: 26px 18px 20px; }
@@ -358,6 +370,7 @@
       </a>
 
       <div class="header-actions">
+        <a href="index.html" class="back-btn">← Voltar ao site</a>
         <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀️</button>
         <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
           <span></span><span></span><span></span>
@@ -426,7 +439,7 @@
   </main>
 
   <script>
-    // ===== PLAYLIST CORRIGIDA =====
+    // ===== PLAYLIST =====
     const playlist = [
       {
         title: "Shape of You",
@@ -588,18 +601,29 @@
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
 
-    hamburger.addEventListener('click', () => {
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = mobileMenu.classList.toggle('open');
       hamburger.classList.toggle('active', isOpen);
       hamburger.setAttribute('aria-expanded', isOpen);
     });
 
+    // Fecha ao clicar fora (mas NÃO impede o clique nos links)
     document.addEventListener('click', (e) => {
       if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
         mobileMenu.classList.remove('open');
         hamburger.classList.remove('active');
         hamburger.setAttribute('aria-expanded', 'false');
       }
+    });
+
+    // Garante que links do menu funcionem (navegação normal)
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
     });
 
     // Inicial
