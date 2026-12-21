@@ -83,7 +83,7 @@
     }
     .theme-toggle:hover { border-color: var(--gold); transform: rotate(15deg); }
 
-    /* HAMBURGUER */
+    /* HAMBÚRGUER */
     .hamburger {
       width: 40px; height: 40px;
       border-radius: 50%;
@@ -95,7 +95,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      transition: border-color 0.2s, transform 0.2s;
+      transition: border-color 0.2s;
       z-index: 110;
     }
     .hamburger:hover { border-color: var(--gold); }
@@ -110,12 +110,12 @@
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-    /* MENU LATERAL / DROPDOWN */
+    /* MENU MOBILE */
     .mobile-menu {
       position: absolute;
       top: 68px;
       right: 20px;
-      width: 220px;
+      width: 230px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -344,7 +344,7 @@
       .disc { width: 150px; height: 150px; }
       .disc-label { width: 56px; height: 56px; font-size: 12px; }
       .ctrl-play { width: 58px; height: 58px; font-size: 22px; }
-      .mobile-menu { right: 12px; width: 200px; }
+      .mobile-menu { right: 12px; width: 210px; }
     }
   </style>
 </head>
@@ -364,7 +364,6 @@
         </button>
       </div>
 
-      <!-- MENU HAMBÚRGUER -->
       <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
         <a href="index.html">🏠 Início</a>
         <a href="index.html#sobre">✨ Sobre</a>
@@ -397,7 +396,7 @@
       </div>
 
       <div class="track-info">
-        <div class="track-title" id="trackTitle">Selecione uma música</div>
+        <div class="track-title" id="trackTitle">Carregando...</div>
         <div class="track-artist" id="trackArtist">—</div>
       </div>
 
@@ -427,11 +426,13 @@
   </main>
 
   <script>
-    // ===== PLAYLIST =====
+    // ===== PLAYLIST CORRIGIDA =====
     const playlist = [
-      { title: "Nome da Música 1", artist: "Artista 1", src: "musica1.mp3" },
-      { title: "Nome da Música 2", artist: "Artista 2", src: "musica2.mp3" },
-      { title: "Nome da Música 3", artist: "Artista 3", src: "musica3.mp3" }
+      {
+        title: "Shape of You",
+        artist: "Ed Sheeran",
+        src: "Ed_Sheeran_-_Shape_of_You_Official_Music_Video.mp3"
+      }
     ];
 
     const audio = document.getElementById('audio');
@@ -500,7 +501,8 @@
         disc.classList.add('playing');
         equalizer.classList.add('playing');
         renderPlaylist();
-      }).catch(() => {
+      }).catch((err) => {
+        console.error("Erro ao tocar:", err);
         isPlaying = false;
         playBtn.textContent = '▶';
       });
@@ -592,7 +594,6 @@
       hamburger.setAttribute('aria-expanded', isOpen);
     });
 
-    // Fecha ao clicar fora
     document.addEventListener('click', (e) => {
       if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
         mobileMenu.classList.remove('open');
