@@ -1,633 +1,212 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gaby Desiree — Música</title>
-  <style>
-    :root {
-      --bg: #0E0E10;
-      --surface: #1A1A1E;
-      --surface-2: #232328;
-      --text: #F5F0E8;
-      --text-muted: #A8A29A;
-      --gold: #D4AF37;
-      --gold-soft: rgba(212, 175, 55, 0.15);
-      --pink: #E87A9A;
-      --pink-soft: rgba(232, 122, 154, 0.15);
-      --border: rgba(245, 240, 232, 0.10);
-      --radius: 16px;
-      --font-title: Georgia, 'Times New Roman', serif;
-      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-    }
-
-    [data-theme="light"] {
-      --bg: #F7F2E9;
-      --surface: #FFFDF8;
-      --surface-2: #EFE7D8;
-      --text: #1C1A17;
-      --text-muted: #5C564E;
-      --gold: #A8861F;
-      --gold-soft: rgba(168, 134, 31, 0.14);
-      --pink: #C9567A;
-      --pink-soft: rgba(201, 86, 122, 0.14);
-      --border: rgba(28, 26, 23, 0.12);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-
-    /* HEADER */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .header-inner {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 68px; max-width: 1100px; margin: 0 auto; padding: 0 20px;
-      position: relative;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-    .brand-mark {
-      width: 38px; height: 38px; border-radius: 50%;
-      border: 1.5px solid var(--gold); display: grid; place-items: center;
-      font-family: var(--font-title); font-weight: bold; font-size: 15px;
-      color: var(--gold); background: var(--surface);
-    }
-    .brand-name { font-family: var(--font-title); font-size: 18px; letter-spacing: 1px; }
-    .brand-name span { color: var(--pink); }
-
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-
-    .back-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 10px 16px; border-radius: 999px;
-      border: 1px solid var(--gold); color: var(--gold);
-      text-decoration: none; font-size: 13px; font-weight: 600;
-      transition: background 0.2s, transform 0.2s;
-      white-space: nowrap;
-    }
-    .back-btn:hover { background: var(--gold-soft); transform: translateY(-2px); }
-
-    .theme-toggle {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      cursor: pointer;
-      display: grid; place-items: center;
-      font-size: 16px;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .theme-toggle:hover { border-color: var(--gold); transform: rotate(15deg); }
-
-    /* HAMBÚRGUER */
-    .hamburger {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      cursor: pointer;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      transition: border-color 0.2s;
-      z-index: 110;
-    }
-    .hamburger:hover { border-color: var(--gold); }
-    .hamburger span {
-      display: block;
-      width: 18px; height: 2px;
-      background: var(--text);
-      border-radius: 2px;
-      transition: transform 0.3s, opacity 0.3s;
-    }
-    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-    .hamburger.active span:nth-child(2) { opacity: 0; }
-    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-    /* MENU MOBILE */
-    .mobile-menu {
-      position: absolute;
-      top: 68px;
-      right: 20px;
-      width: 240px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: 0 14px 40px rgba(0,0,0,0.35);
-      padding: 8px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      z-index: 9999;
-    }
-    .mobile-menu.open { display: flex; }
-    .mobile-menu a {
-      display: block;
-      text-decoration: none;
-      color: var(--text-muted);
-      font-size: 14px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      transition: background 0.2s, color 0.2s;
-    }
-    .mobile-menu a:hover {
-      background: var(--gold-soft);
-      color: var(--gold);
-    }
-    .mobile-menu a.active {
-      background: var(--pink-soft);
-      color: var(--pink);
-      font-weight: 600;
-    }
-
-    /* MAIN */
-    main {
-      flex: 1;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      padding: 40px 20px 60px;
-      gap: 28px;
-    }
-
-    .title-wrap { text-align: center; }
-    .eyebrow {
-      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
-      color: var(--pink); margin-bottom: 8px;
-    }
-    h1 {
-      font-family: var(--font-title); font-size: clamp(28px, 4vw, 42px);
-      font-weight: 400; line-height: 1.15;
-    }
-    h1 span { color: var(--gold); }
-
-    /* PLAYER CARD */
-    .player {
-      width: 100%; max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 34px 28px 26px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
-      position: relative;
-      overflow: hidden;
-    }
-    .player::before {
-      content: "";
-      position: absolute; top: -80px; right: -80px;
-      width: 260px; height: 260px;
-      background: radial-gradient(circle, var(--pink-soft), transparent 70%);
-      pointer-events: none;
-    }
-    .player::after {
-      content: "";
-      position: absolute; bottom: -80px; left: -80px;
-      width: 240px; height: 240px;
-      background: radial-gradient(circle, var(--gold-soft), transparent 70%);
-      pointer-events: none;
-    }
-
-    /* DISCO */
-    .disc-wrap {
-      display: grid; place-items: center;
-      margin: 6px 0 22px;
-      position: relative; z-index: 1;
-    }
-    .disc {
-      width: 190px; height: 190px;
-      border-radius: 50%;
-      background:
-        repeating-radial-gradient(circle at center, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px),
-        radial-gradient(circle at center, var(--gold) 0 14%, var(--surface-2) 15% 100%);
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 0 8px var(--gold-soft), inset 0 0 30px rgba(0,0,0,0.4);
-      display: grid; place-items: center;
-      animation: spin 8s linear infinite;
-      animation-play-state: paused;
-    }
-    .disc.playing { animation-play-state: running; }
-    .disc-label {
-      width: 68px; height: 68px; border-radius: 50%;
-      background: var(--surface);
-      border: 1px solid var(--gold);
-      display: grid; place-items: center;
-      font-family: var(--font-title);
-      color: var(--pink); font-size: 14px; font-weight: bold;
-      letter-spacing: 1px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* EQUALIZER */
-    .equalizer {
-      display: flex; align-items: flex-end; justify-content: center;
-      gap: 5px; height: 26px; margin-bottom: 16px;
-      position: relative; z-index: 1;
-    }
-    .equalizer span {
-      width: 5px; border-radius: 4px;
-      background: linear-gradient(to top, var(--pink), var(--gold));
-      height: 6px;
-      animation: eq 0.9s ease-in-out infinite;
-      animation-play-state: paused;
-      opacity: 0.5;
-      transition: opacity 0.3s;
-    }
-    .equalizer.playing span { animation-play-state: running; opacity: 1; }
-    .equalizer span:nth-child(1) { animation-delay: 0s; }
-    .equalizer span:nth-child(2) { animation-delay: 0.15s; }
-    .equalizer span:nth-child(3) { animation-delay: 0.3s; }
-    .equalizer span:nth-child(4) { animation-delay: 0.1s; }
-    .equalizer span:nth-child(5) { animation-delay: 0.25s; }
-    .equalizer span:nth-child(6) { animation-delay: 0.05s; }
-    .equalizer span:nth-child(7) { animation-delay: 0.2s; }
-    @keyframes eq {
-      0%, 100% { height: 6px; }
-      50% { height: 24px; }
-    }
-
-    /* INFO */
-    .track-info { text-align: center; margin-bottom: 18px; position: relative; z-index: 1; }
-    .track-title { font-family: var(--font-title); font-size: 20px; margin-bottom: 4px; color: var(--text); }
-    .track-artist { font-size: 13px; color: var(--text-muted); }
-
-    /* PROGRESS */
-    .progress-row {
-      display: flex; align-items: center; gap: 10px;
-      font-size: 12px; color: var(--text-muted);
-      margin-bottom: 18px; position: relative; z-index: 1;
-    }
-    .progress-bar {
-      flex: 1; height: 8px; border-radius: 999px;
-      background: var(--surface-2);
-      position: relative; cursor: pointer;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--pink), var(--gold));
-      border-radius: 999px;
-      transition: width 0.1s linear;
-    }
-
-    /* CONTROLS */
-    .controls {
-      display: flex; align-items: center; justify-content: center;
-      gap: 14px; position: relative; z-index: 1;
-    }
-    .ctrl {
-      width: 46px; height: 46px; border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      cursor: pointer;
-      display: grid; place-items: center;
-      font-size: 18px;
-      transition: transform 0.15s, border-color 0.15s, background 0.15s;
-    }
-    .ctrl:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .ctrl:active { transform: scale(0.94); }
-    .ctrl-play {
-      width: 64px; height: 64px;
-      background: linear-gradient(135deg, var(--pink), var(--gold));
-      color: #17130C;
-      border: none;
-      font-size: 24px;
-      box-shadow: 0 8px 24px rgba(232, 122, 154, 0.35);
-    }
-    .ctrl-play:hover { transform: scale(1.05); }
-
-    /* PLAYLIST */
-    .playlist {
-      width: 100%; max-width: 520px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .playlist-header {
-      padding: 14px 20px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
-      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
-      color: var(--gold);
-    }
-    .playlist-item {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 14px 20px;
-      border-top: 1px solid var(--border);
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .playlist-item:first-of-type { border-top: none; }
-    .playlist-item:hover { background: var(--gold-soft); }
-    .playlist-item.active {
-      background: var(--pink-soft);
-      border-left: 3px solid var(--pink);
-    }
-    .playlist-item .num { font-size: 12px; color: var(--text-muted); width: 18px; }
-    .playlist-item .meta { flex: 1; }
-    .playlist-item .meta strong { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
-    .playlist-item .meta span { font-size: 12px; color: var(--text-muted); }
-    .playlist-item .icon { color: var(--gold); font-size: 16px; }
-
-    /* RESPONSIVO */
-    @media (max-width: 760px) {
-      .hamburger { display: flex; }
-      .back-btn { display: none; }
-    }
-    @media (max-width: 520px) {
-      .player { padding: 26px 18px 20px; }
-      .disc { width: 150px; height: 150px; }
-      .disc-label { width: 56px; height: 56px; font-size: 12px; }
-      .ctrl-play { width: 58px; height: 58px; font-size: 22px; }
-      .mobile-menu { right: 12px; width: 210px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaby Desiree — Música</title>
+<style>
+:root{--bg:#0E0E10;--surface:#1A1A1E;--surface-2:#232328;--text:#F5F0E8;--muted:#A8A29A;--gold:#D4AF37;--gold-soft:rgba(212,175,55,.15);--pink:#E87A9A;--pink-soft:rgba(232,122,154,.15);--border:rgba(245,240,232,.1);--serif:Georgia,'Times New Roman',serif}
+[data-theme="light"]{--bg:#F7F2E9;--surface:#FFFDF8;--surface-2:#EFE7D8;--text:#1C1A17;--muted:#5C564E;--gold:#A8861F;--gold-soft:rgba(168,134,31,.14);--pink:#C9567A;--pink-soft:rgba(201,86,122,.14);--border:rgba(28,26,23,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;transition:background-color .3s,color .3s}
+button{font-family:inherit}
+header{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:68px;max-width:1100px;margin:0 auto;padding:0 20px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand-mark{width:38px;height:38px;flex-shrink:0;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font:bold 15px var(--serif);color:var(--gold);background:var(--surface)}
+.brand-name{font:18px var(--serif);letter-spacing:1px;white-space:nowrap}
+.brand-name span{color:var(--pink)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.back-btn{padding:10px 16px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:13px;font-weight:600;white-space:nowrap}
+.back-btn:hover{background:var(--gold-soft)}
+.theme-toggle,.hamburger{width:40px;height:40px;flex-shrink:0;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:16px}
+.hamburger{display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hamburger span{width:18px;height:2px;background:var(--text);transition:.3s}
+.hamburger.active span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.active span:nth-child(2){opacity:0}
+.hamburger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{position:absolute;top:68px;right:12px;width:230px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:8px;display:none;flex-direction:column;gap:4px;max-height:calc(100vh - 80px);overflow-y:auto}
+.mobile-menu.open{display:flex}
+.mobile-menu a{text-decoration:none;color:var(--muted);font-size:14px;padding:11px 14px;border-radius:10px}
+.mobile-menu a:hover{background:var(--gold-soft);color:var(--gold)}
+.mobile-menu a.active{background:var(--pink-soft);color:var(--pink);font-weight:600}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 16px 60px;gap:28px}
+.title-wrap{text-align:center}
+.eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin-bottom:8px}
+h1{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:400}
+h1 span{color:var(--gold)}
+.player,.playlist{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--border);border-radius:24px;overflow:hidden}
+.player{padding:34px 28px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.disc{width:190px;height:190px;margin:6px auto 30px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 8px var(--gold-soft);display:grid;place-items:center;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 2px,transparent 2px 6px),radial-gradient(circle,var(--gold) 0 14%,var(--surface-2) 15%);animation:spin 8s linear infinite paused}
+.disc.playing{animation-play-state:running}
+.disc-label{width:68px;height:68px;border-radius:50%;background:var(--surface);border:1px solid var(--gold);display:grid;place-items:center;font:bold 14px var(--serif);color:var(--pink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.equalizer{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:26px;margin-bottom:16px}
+.equalizer span{width:5px;height:6px;border-radius:4px;background:linear-gradient(to top,var(--pink),var(--gold));animation:eq .9s ease-in-out infinite paused}
+.equalizer span:nth-child(even){animation-delay:.15s}
+.equalizer span:nth-child(3n){animation-delay:.3s}
+.equalizer.playing span{animation-play-state:running}
+@keyframes eq{50%{height:24px}}
+.track-title{font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.track-artist{font-size:13px;color:var(--muted)}
+.progress-row{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:14px 0}
+.progress-bar{flex:1;min-width:0;height:24px;accent-color:var(--pink);cursor:pointer}
+.controls{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.5vw,14px)}
+.ctrl{width:46px;height:46px;flex-shrink:0;border-radius:50%;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:15px;white-space:nowrap}
+.ctrl:hover{border-color:var(--gold)}
+.ctrl:active{transform:scale(.94)}
+.ctrl-play{width:62px;height:62px;border:0;font-size:22px;color:#17130C;background:linear-gradient(135deg,var(--pink),var(--gold))}
+.playlist{border-radius:16px}
+.playlist-header{padding:14px 20px;background:var(--surface-2);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold)}
+.playlist-item{display:flex;align-items:center;gap:12px;width:100%;padding:14px 20px;border:0;border-left:3px solid transparent;border-top:1px solid var(--border);background:none;color:var(--text);text-align:left;cursor:pointer}
+.playlist-item:hover{background:var(--gold-soft)}
+.playlist-item.active{background:var(--pink-soft);border-left-color:var(--pink)}
+.num,.meta span{font-size:12px;color:var(--muted)}
+.meta{flex:1}
+.meta strong{display:block;font-size:14px}
+.icon{color:var(--gold)}
+@media(max-width:760px){.hamburger{display:flex}.back-btn{display:none}.brand-name{font-size:16px}}
+@media(max-width:520px){.player{padding:26px 14px 20px}.disc{width:150px;height:150px}}
+@media(prefers-reduced-motion:reduce){.disc,.equalizer span{animation:none}}
+</style>
 </head>
 <body>
+<header>
+<div class="header-inner">
+<a href="index.html" class="brand">
+<img src="perfil.jfif" alt="" class="brand-mark" style="object-fit:cover;object-position:center 30%">
+<span class="brand-name">Gaby <span>Desiree</span></span>
+</a>
+<div class="header-actions">
+<a href="index.html" class="back-btn">← Voltar ao site</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀️</button>
+<button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+<a href="index.html">🏠 Início</a>
+<a href="index.html#sobre">✨ Sobre</a>
+<a href="index.html#servicos">💅 Serviços e Valores</a>
+<a href="index.html#combos">🎀 Combos</a>
+<a href="index.html#galeria">📸 Galeria</a>
+<a href="index.html#diferenciais">🌟 Diferenciais</a>
+<a href="index.html#faq">❓ Dúvidas</a>
+<a href="index.html#local">📍 Localização</a>
+<a href="music.html" class="active">🎵 Música</a>
+</nav>
+</div>
+</header>
+<main>
+<div class="title-wrap">
+<p class="eyebrow">Música • Ambiente • Beleza</p>
+<h1>Playlist <span>Gaby Desiree</span></h1>
+</div>
+<section class="player" aria-label="Player de música">
+<div class="disc" id="disc"><div class="disc-label">GD</div></div>
+<div class="equalizer" id="equalizer" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+<div class="track-title" id="trackTitle">Carregando...</div>
+<div class="track-artist" id="trackArtist" aria-live="polite">—</div>
+<div class="progress-row">
+<span id="currentTime">0:00</span>
+<input type="range" class="progress-bar" id="progressBar" min="0" max="100" step="0.1" value="0" aria-label="Posição da música">
+<span id="duration">0:00</span>
+</div>
+<div class="controls">
+<button class="ctrl" id="prevBtn" aria-label="Anterior">⏮</button>
+<button class="ctrl" id="backBtn" aria-label="Voltar 10 segundos">↺10</button>
+<button class="ctrl ctrl-play" id="playBtn" aria-label="Tocar">▶</button>
+<button class="ctrl" id="forwardBtn" aria-label="Avançar 10 segundos">10↻</button>
+<button class="ctrl" id="nextBtn" aria-label="Próxima">⏭</button>
+</div>
+</section>
+<section class="playlist" aria-label="Lista de músicas">
+<div class="playlist-header">Playlist</div>
+<div id="playlistList"></div>
+</section>
+<audio id="audio" preload="metadata"></audio>
+</main>
+<script>
+// Para adicionar músicas, copie um bloco { ... } e separe com vírgula
+const playlist = [
+  { title: "Shape of You", artist: "Ed Sheeran", src: "Ed_Sheeran_-_Shape_of_You_Official_Music_Video.mp3" }
+];
+const $ = id => document.getElementById(id);
+const audio = $('audio'), playBtn = $('playBtn'), bar = $('progressBar');
+let currentIndex = 0;
 
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="brand">
-        <span class="brand-mark">GD</span>
-        <span class="brand-name">Gaby <span>Desiree</span></span>
-      </a>
+const formatTime = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
 
-      <div class="header-actions">
-        <a href="index.html" class="back-btn">← Voltar ao site</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀️</button>
-        <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+function renderPlaylist() {
+  $('playlistList').innerHTML = '';
+  playlist.forEach((track, i) => {
+    const item = document.createElement('button');
+    item.className = 'playlist-item' + (i === currentIndex ? ' active' : '');
+    item.innerHTML = `<span class="num">${i + 1}</span><span class="meta"><strong>${track.title}</strong><span>${track.artist}</span></span><span class="icon">${i === currentIndex && !audio.paused ? '♫' : '▶'}</span>`;
+    item.onclick = () => { loadTrack(i); playTrack(); };
+    $('playlistList').appendChild(item);
+  });
+}
+function updateState() {
+  const playing = !audio.paused;
+  playBtn.textContent = playing ? '⏸' : '▶';
+  playBtn.setAttribute('aria-label', playing ? 'Pausar' : 'Tocar');
+  $('disc').classList.toggle('playing', playing);
+  $('equalizer').classList.toggle('playing', playing);
+  renderPlaylist();
+}
+function loadTrack(index) {
+  currentIndex = (index + playlist.length) % playlist.length;
+  const track = playlist[currentIndex];
+  audio.src = track.src;
+  $('trackTitle').textContent = track.title;
+  $('trackArtist').textContent = track.artist;
+  $('currentTime').textContent = $('duration').textContent = '0:00';
+  bar.value = 0;
+  updateState();
+}
+function playTrack() {
+  audio.play().catch(err => { console.error('Erro ao tocar:', err); updateState(); });
+}
 
-      <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
-        <a href="index.html">🏠 Início</a>
-        <a href="index.html#sobre">✨ Sobre</a>
-        <a href="index.html#servicos">💅 Serviços e Valores</a>
-        <a href="index.html#combos">🎀 Combos</a>
-        <a href="index.html#galeria">📸 Galeria</a>
-        <a href="index.html#faq">❓ Dúvidas</a>
-        <a href="index.html#local">📍 Localização</a>
-        <a href="music.html" class="active">🎵 Música</a>
-      </nav>
-    </div>
-  </header>
+playBtn.onclick = () => audio.paused ? playTrack() : audio.pause();
+$('prevBtn').onclick = () => { loadTrack(currentIndex - 1); playTrack(); };
+$('nextBtn').onclick = () => { loadTrack(currentIndex + 1); playTrack(); };
+$('backBtn').onclick = () => audio.currentTime = Math.max(0, audio.currentTime - 10);
+$('forwardBtn').onclick = () => { if (isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 10); };
+bar.oninput = () => { if (isFinite(audio.duration)) audio.currentTime = bar.value / 100 * audio.duration; };
 
-  <main>
-    <div class="title-wrap">
-      <p class="eyebrow">Música • Ambiente • Beleza</p>
-      <h1>Playlist <span>Gaby Desiree</span></h1>
-    </div>
+audio.onplay = audio.onpause = updateState;
+audio.onended = () => { loadTrack(currentIndex + 1); playTrack(); };
+audio.onloadedmetadata = () => $('duration').textContent = formatTime(audio.duration);
+audio.ontimeupdate = () => {
+  $('currentTime').textContent = formatTime(audio.currentTime);
+  if (audio.duration) bar.value = audio.currentTime / audio.duration * 100;
+};
+audio.onerror = () => $('trackArtist').textContent = 'Não foi possível carregar o arquivo de áudio';
 
-    <section class="player" aria-label="Player de música">
-      <div class="disc-wrap">
-        <div class="disc" id="disc">
-          <div class="disc-label">GD</div>
-        </div>
-      </div>
+// TEMA
+const toggle = $('themeToggle'), root = document.documentElement;
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  toggle.textContent = theme === 'light' ? '🌙' : '☀️';
+}
+try { setTheme(localStorage.getItem('theme') || 'dark'); } catch (e) {}
+toggle.onclick = () => {
+  setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+};
 
-      <div class="equalizer" id="equalizer" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-        <span></span><span></span><span></span>
-      </div>
+// MENU
+const hamburger = $('hamburger'), menu = $('mobileMenu');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  hamburger.classList.toggle('active', open);
+  hamburger.setAttribute('aria-expanded', open);
+}
+hamburger.onclick = e => { e.stopPropagation(); setMenu(!menu.classList.contains('open')); };
+document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('a')) setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
-      <div class="track-info">
-        <div class="track-title" id="trackTitle">Carregando...</div>
-        <div class="track-artist" id="trackArtist">—</div>
-      </div>
-
-      <div class="progress-row">
-        <span id="currentTime">0:00</span>
-        <div class="progress-bar" id="progressBar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <span id="duration">0:00</span>
-      </div>
-
-      <div class="controls">
-        <button class="ctrl" id="prevBtn" aria-label="Anterior">⏮</button>
-        <button class="ctrl" id="backBtn" aria-label="Voltar 10 segundos">↺ 10</button>
-        <button class="ctrl ctrl-play" id="playBtn" aria-label="Play/Pause">▶</button>
-        <button class="ctrl" id="forwardBtn" aria-label="Avançar 10 segundos">10 ↻</button>
-        <button class="ctrl" id="nextBtn" aria-label="Próxima">⏭</button>
-      </div>
-    </section>
-
-    <section class="playlist" aria-label="Lista de músicas">
-      <div class="playlist-header">Playlist</div>
-      <div id="playlistList"></div>
-    </section>
-
-    <audio id="audio" preload="metadata"></audio>
-  </main>
-
-  <script>
-    // ===== PLAYLIST =====
-    const playlist = [
-      {
-        title: "Shape of You",
-        artist: "Ed Sheeran",
-        src: "Ed_Sheeran_-_Shape_of_You_Official_Music_Video.mp3"
-      }
-    ];
-
-    const audio = document.getElementById('audio');
-    const playBtn = document.getElementById('playBtn');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const backBtn = document.getElementById('backBtn');
-    const forwardBtn = document.getElementById('forwardBtn');
-    const disc = document.getElementById('disc');
-    const equalizer = document.getElementById('equalizer');
-    const trackTitle = document.getElementById('trackTitle');
-    const trackArtist = document.getElementById('trackArtist');
-    const progressBar = document.getElementById('progressBar');
-    const progressFill = document.getElementById('progressFill');
-    const currentTimeEl = document.getElementById('currentTime');
-    const durationEl = document.getElementById('duration');
-    const playlistList = document.getElementById('playlistList');
-
-    let currentIndex = 0;
-    let isPlaying = false;
-
-    function formatTime(sec) {
-      if (!isFinite(sec) || sec < 0) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60).toString().padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function renderPlaylist() {
-      playlistList.innerHTML = '';
-      playlist.forEach((track, i) => {
-        const item = document.createElement('div');
-        item.className = 'playlist-item' + (i === currentIndex ? ' active' : '');
-        item.innerHTML = `
-          <span class="num">${i + 1}</span>
-          <div class="meta">
-            <strong>${track.title}</strong>
-            <span>${track.artist}</span>
-          </div>
-          <span class="icon">${i === currentIndex && isPlaying ? '♫' : '▶'}</span>
-        `;
-        item.addEventListener('click', () => {
-          loadTrack(i);
-          playTrack();
-        });
-        playlistList.appendChild(item);
-      });
-    }
-
-    function loadTrack(index) {
-      currentIndex = (index + playlist.length) % playlist.length;
-      const track = playlist[currentIndex];
-      audio.src = track.src;
-      trackTitle.textContent = track.title;
-      trackArtist.textContent = track.artist;
-      progressFill.style.width = '0%';
-      currentTimeEl.textContent = '0:00';
-      durationEl.textContent = '0:00';
-      renderPlaylist();
-    }
-
-    function playTrack() {
-      audio.play().then(() => {
-        isPlaying = true;
-        playBtn.textContent = '⏸';
-        disc.classList.add('playing');
-        equalizer.classList.add('playing');
-        renderPlaylist();
-      }).catch((err) => {
-        console.error("Erro ao tocar:", err);
-        isPlaying = false;
-        playBtn.textContent = '▶';
-      });
-    }
-
-    function pauseTrack() {
-      audio.pause();
-      isPlaying = false;
-      playBtn.textContent = '▶';
-      disc.classList.remove('playing');
-      equalizer.classList.remove('playing');
-      renderPlaylist();
-    }
-
-    playBtn.addEventListener('click', () => {
-      if (isPlaying) pauseTrack();
-      else playTrack();
-    });
-
-    prevBtn.addEventListener('click', () => {
-      loadTrack(currentIndex - 1);
-      playTrack();
-    });
-
-    nextBtn.addEventListener('click', () => {
-      loadTrack(currentIndex + 1);
-      playTrack();
-    });
-
-    backBtn.addEventListener('click', () => {
-      audio.currentTime = Math.max(0, audio.currentTime - 10);
-    });
-
-    forwardBtn.addEventListener('click', () => {
-      if (!isNaN(audio.duration)) {
-        audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
-      }
-    });
-
-    audio.addEventListener('loadedmetadata', () => {
-      durationEl.textContent = formatTime(audio.duration);
-    });
-
-    audio.addEventListener('timeupdate', () => {
-      currentTimeEl.textContent = formatTime(audio.currentTime);
-      if (audio.duration && isFinite(audio.duration)) {
-        const pct = (audio.currentTime / audio.duration) * 100;
-        progressFill.style.width = pct + '%';
-      }
-    });
-
-    audio.addEventListener('ended', () => {
-      loadTrack(currentIndex + 1);
-      playTrack();
-    });
-
-    progressBar.addEventListener('click', (e) => {
-      const rect = progressBar.getBoundingClientRect();
-      const clickX = e.clientX - rect.left;
-      const pct = Math.max(0, Math.min(1, clickX / rect.width));
-      if (audio.duration && isFinite(audio.duration)) {
-        audio.currentTime = pct * audio.duration;
-      }
-    });
-
-    // TEMA
-    const toggle = document.getElementById('themeToggle');
-    const html = document.documentElement;
-    const saved = localStorage.getItem('theme');
-    if (saved) {
-      html.setAttribute('data-theme', saved);
-      toggle.textContent = saved === 'light' ? '🌙' : '☀️';
-    }
-    toggle.addEventListener('click', () => {
-      const current = html.getAttribute('data-theme');
-      const next = current === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', next);
-      localStorage.setItem('theme', next);
-      toggle.textContent = next === 'light' ? '🌙' : '☀️';
-    });
-
-    // HAMBÚRGUER
-    const hamburger = document.getElementById('hamburger');
-    const mobileMenu = document.getElementById('mobileMenu');
-
-    hamburger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = mobileMenu.classList.toggle('open');
-      hamburger.classList.toggle('active', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-    });
-
-    // Fecha ao clicar fora (mas NÃO impede o clique nos links)
-    document.addEventListener('click', (e) => {
-      if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    // Garante que links do menu funcionem (navegação normal)
-    mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('open');
-        hamburger.classList.remove('active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-
-    // Inicial
-    loadTrack(0);
-  </script>
+loadTrack(0);
+</script>
 </body>
 </html>
