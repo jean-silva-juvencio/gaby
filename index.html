@@ -116,6 +116,34 @@ footer{border-top:1px solid var(--border);padding:36px 0;margin-top:40px}
 .surge{opacity:0;transform:translateY(24px)}
 .surge.visto{opacity:1;transform:none;transition:opacity .7s,transform .7s}
 @media(prefers-reduced-motion:reduce){.service-card,.service-card::after,.service-icon{animation:none}}
+footer{padding-bottom:110px}
+</style>
+<style>
+.dev{width:100%;padding:20px 16px 4px;font-family:Consolas,'Courier New',monospace}
+.term{max-width:310px;margin:0 auto;border-radius:14px;padding:2px;text-align:left;background:linear-gradient(120deg,#7DE3FF,#E87A9A,#D4AF37,#7DE3FF);background-size:300% 100%;animation:devCor 5s linear infinite;box-shadow:0 10px 34px rgba(125,227,255,.25)}
+.term-top{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#1A1A1E;border-radius:12px 12px 0 0;color:#A8A29A;font-size:11px}
+.term-top i{width:10px;height:10px;border-radius:50%;background:#FF5F57}
+.term-top i:nth-child(2){background:#FEBC2E}.term-top i:nth-child(3){background:#28C840}
+.term-top span{margin-left:auto}
+.term-corpo{background:#0E0E10;border-radius:0 0 12px 12px;padding:12px 16px;color:#A8A29A;font-size:13px}
+.term-corpo em{color:#28C840;font-style:normal}
+.term-corpo p{min-height:21px;margin:0}
+.term-corpo .nome{font-size:28px;font-weight:700;color:#F5F0E8;text-shadow:0 0 12px #7DE3FF;min-height:44px}
+.nome u{display:inline-block;width:10px;height:24px;margin-left:4px;background:#7DE3FF;animation:devCursor 1s steps(1) infinite}
+#devFrase{color:#E87A9A}
+@keyframes devCor{to{background-position:-300% 0}}
+@keyframes devCursor{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.term,.nome u{animation:none}}
+/* modelo na paleta do site */
+.term{max-width:340px;padding:1.5px;border-radius:20px;background:linear-gradient(120deg,var(--gold),var(--pink-soft),var(--gold),var(--pink),var(--gold));background-size:300% 100%;box-shadow:0 14px 40px rgba(0,0,0,.25)}
+.term-top{background:var(--surface);border-radius:19px 19px 0 0;color:var(--muted);border-bottom:1px solid var(--border);justify-content:center;letter-spacing:3px;text-transform:uppercase}
+.term-top i{display:none}
+.term-top span{margin:0}
+.term-corpo{background:var(--surface);border-radius:0 0 19px 19px;text-align:center;padding:14px 16px 18px;color:var(--muted)}
+.term-corpo em,.term-corpo p:first-child{display:none}
+.term-corpo .nome{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;color:var(--gold);text-shadow:0 0 18px var(--gold-soft);min-height:52px}
+.nome u{width:2px;height:28px;background:var(--pink)}
+#devFrase{color:var(--pink);font-size:12px;letter-spacing:2px;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -290,6 +318,34 @@ footer{border-top:1px solid var(--border);padding:36px 0;margin-top:40px}
 <footer><div class="container footer-inner">
 <p>© 2026 Gaby Desiree. Todos os direitos reservados.</p>
 <div class="footer-links"><a href="music.html">🎵 Música</a></div>
+<div class="dev" aria-label="Desenvolvido por Jean Silva">
+<div class="term" aria-hidden="true"><div class="term-top"><i></i><i></i><i></i><span>&lt;/&gt; criado por</span></div>
+<div class="term-corpo"><p><em>$</em> whoami</p><p class="nome"><span id="devNome">Jean Silva</span><u></u></p><p id="devFrase">Desenvolvedor Web</p></div></div>
+</div>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const nome = document.getElementById('devNome'), frase = document.getElementById('devFrase');
+  const frases = ['Desenvolvedor Web', 'Sites que encantam ✨', 'Ideias viram código 🚀'];
+  let n = 0, f = 0, apagando = false;
+  function digitarNome() {
+    nome.textContent = 'Jean Silva'.slice(0, ++n);
+    if (n < 10) setTimeout(digitarNome, 130); else digitarFrase();
+  }
+  let p = 0;
+  function digitarFrase() {
+    const letras = Array.from(frases[f]);
+    p += apagando ? -1 : 1;
+    frase.textContent = letras.slice(0, p).join('');
+    let espera = apagando ? 40 : 80;
+    if (p === letras.length) { apagando = true; espera = 1800; }
+    else if (p === 0) { apagando = false; f = (f + 1) % frases.length; }
+    setTimeout(digitarFrase, espera);
+  }
+  nome.textContent = frase.textContent = '';
+  digitarNome();
+})();
+</script>
 </div></footer>
 <script>
 const $ = id => document.getElementById(id);
