@@ -230,10 +230,22 @@
     .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
     .location-info h3 { font-family: var(--font-title); font-size: 22px; font-weight: 400; margin-bottom: 12px; }
     .location-info p { color: var(--text-muted); font-size: 15px; margin-bottom: 10px; }
-    .map-placeholder {
-      aspect-ratio: 4/3; border-radius: var(--radius); background: var(--surface);
-      border: 1px solid var(--border); display: grid; place-items: center;
-      color: var(--text-muted); font-size: 13px;
+
+    .map-box {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .map-box iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      display: block;
     }
 
     /* FOOTER */
@@ -249,6 +261,8 @@
       .hero-inner, .about-grid, .location-grid, .two-col-tables { grid-template-columns: 1fr; }
       .hero-visual { max-width: 320px; margin: 0 auto; }
       .about-photo { max-width: 360px; margin: 0 auto; }
+      .map-box { min-height: 280px; }
+      .map-box iframe { min-height: 280px; }
     }
     @media (max-width: 700px) {
       .price-header, .price-row { grid-template-columns: 1.5fr 1fr 1fr; font-size: 13px; padding: 10px 14px; }
@@ -536,15 +550,26 @@
       <p class="section-subtitle">Atendimento no salão e em domicílio</p>
       <div class="location-grid">
         <div class="location-info">
-          <h3>Atendimento Gaby Desiree</h3>
+          <h3>Studio Vitrine da Beleza</h3>
           <p><strong>No salão:</strong> atendimento com hora marcada — endereço enviado após confirmação do agendamento.</p>
           <p><strong>Em domicílio:</strong> disponível mediante taxa de localização combinada conforme a região.</p>
-          <p><strong>Horário:</strong> Segunda a sábado, com hora marcada.</p>
+          <p><strong>Horário:</strong> Segunda a sábado, das 9h às 20h (domingo fechado).</p>
           <p><strong>Contato:</strong> (92) 99193-2442</p>
           <p><strong>Instagram:</strong> @gabydesiree</p>
-          <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <div class="hero-buttons" style="margin-top:16px;">
+            <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a href="https://maps.app.goo.gl/SZnbAn7rBaWnyyu37" class="btn btn-outline" target="_blank" rel="noopener">Abrir rota no Maps</a>
+          </div>
         </div>
-        <div class="map-placeholder">Mapa ou imagem da região vai aqui</div>
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=Studio+Vitrine+da+Beleza&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+            title="Localização Studio Vitrine da Beleza">
+          </iframe>
+        </div>
       </div>
     </div>
   </section>
