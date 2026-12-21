@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gaby Desiree — Estética e Beleza</title>
-  <meta name="description" content="Cílios, sobrancelhas, penteados, tranças, babyliss, combos especiais, depilação na cera e make. Atendimento no salão ou em domicílio com taxa de localização." />
+  <title>Gaby Desiree — Música</title>
   <style>
     :root {
       --bg: #0E0E10;
@@ -42,11 +41,11 @@
       font-family: var(--font-body);
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
-
-    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
 
     /* HEADER */
     header {
@@ -57,54 +56,45 @@
     }
     .header-inner {
       display: flex; align-items: center; justify-content: space-between;
-      height: 68px; position: relative;
+      height: 68px; max-width: 1100px; margin: 0 auto; padding: 0 20px;
+      position: relative;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand { display: flex; align-items: center; text-decoration: none; }
 
-    .brand-mark {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1.5px solid var(--gold); overflow: hidden;
-      display: grid; place-items: center; background: var(--surface); flex-shrink: 0;
+    /* LOGO NO TOPO */
+    .brand-logo {
+      height: 46px;
+      width: auto;
+      max-width: 190px;
+      object-fit: contain;
+      display: block;
     }
-    .brand-mark img {
-      width: 100%; height: 100%; object-fit: cover;
-      object-position: center 30%; display: block;
-    }
-
-    .brand-name { font-family: var(--font-title); font-size: 18px; letter-spacing: 1px; }
-    .brand-name span { color: var(--pink); }
-
-    nav.desktop-nav ul { display: flex; gap: 22px; list-style: none; }
-    nav.desktop-nav a {
-      text-decoration: none; color: var(--text-muted);
-      font-size: 14px; transition: color 0.2s;
-    }
-    nav.desktop-nav a:hover { color: var(--gold); }
 
     .header-actions { display: flex; align-items: center; gap: 10px; }
 
-    .icon-btn {
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid var(--gold); color: var(--gold);
+      text-decoration: none; font-size: 13px; font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .back-btn:hover { background: var(--gold-soft); transform: translateY(-2px); }
+
+    .theme-toggle {
       width: 40px; height: 40px; border-radius: 50%;
-      border: 1px solid var(--border); background: var(--surface);
-      cursor: pointer; display: grid; place-items: center;
-      transition: transform 0.2s, border-color 0.2s; overflow: hidden;
-      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: grid; place-items: center;
+      font-size: 16px;
+      transition: transform 0.2s, border-color 0.2s;
     }
-    .icon-btn:hover { border-color: var(--gold); transform: rotate(15deg); }
-    .icon-btn img { width: 22px; height: 22px; object-fit: contain; display: block; }
+    .theme-toggle:hover { border-color: var(--gold); transform: rotate(15deg); }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 8px; padding: 12px 22px; border-radius: 999px;
-      font-size: 14px; font-weight: 600; text-decoration: none;
-      cursor: pointer; transition: transform 0.2s, opacity 0.2s; border: none;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: linear-gradient(135deg, var(--pink), var(--gold)); color: #17130C; }
-    .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
-    .btn-whatsapp { background: #25D366; color: #0B2A14; }
-
-    /* BOTÃO HAMBÚRGUER */
+    /* HAMBÚRGUER */
     .hamburger {
       width: 40px; height: 40px;
       border-radius: 50%;
@@ -136,7 +126,7 @@
       position: absolute;
       top: 68px;
       right: 20px;
-      width: 230px;
+      width: 240px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -145,10 +135,11 @@
       display: none;
       flex-direction: column;
       gap: 4px;
-      z-index: 105;
+      z-index: 9999;
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
+      display: block;
       text-decoration: none;
       color: var(--text-muted);
       font-size: 14px;
@@ -160,514 +151,436 @@
       background: var(--gold-soft);
       color: var(--gold);
     }
+    .mobile-menu a.active {
+      background: var(--pink-soft);
+      color: var(--pink);
+      font-weight: 600;
+    }
 
-    /* HERO */
-    .hero { padding: 90px 0 70px; position: relative; overflow: hidden; }
-    .hero::before {
-      content: ""; position: absolute; top: -120px; right: -120px;
-      width: 420px; height: 420px;
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 40px 20px 60px;
+      gap: 28px;
+    }
+
+    .title-wrap { text-align: center; }
+    .eyebrow {
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--pink); margin-bottom: 8px;
+    }
+    h1 {
+      font-family: var(--font-title); font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400; line-height: 1.15;
+    }
+    h1 span { color: var(--gold); }
+
+    /* PLAYER CARD */
+    .player {
+      width: 100%; max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 34px 28px 26px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+    .player::before {
+      content: "";
+      position: absolute; top: -80px; right: -80px;
+      width: 260px; height: 260px;
       background: radial-gradient(circle, var(--pink-soft), transparent 70%);
       pointer-events: none;
     }
-    .hero::after {
-      content: ""; position: absolute; bottom: -120px; left: -120px;
-      width: 380px; height: 380px;
+    .player::after {
+      content: "";
+      position: absolute; bottom: -80px; left: -80px;
+      width: 240px; height: 240px;
       background: radial-gradient(circle, var(--gold-soft), transparent 70%);
       pointer-events: none;
     }
-    .hero-inner {
-      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px;
-      align-items: center; position: relative; z-index: 1;
-    }
-    .eyebrow { font-size: 12px; letter-spacing: 3px; text-transform: uppercase; color: var(--pink); margin-bottom: 14px; }
-    h1 { font-family: var(--font-title); font-size: clamp(36px, 5vw, 56px); line-height: 1.15; font-weight: 400; margin-bottom: 18px; }
-    h1 span { color: var(--gold); }
-    .hero p { color: var(--text-muted); font-size: 17px; max-width: 480px; margin-bottom: 28px; }
-    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
 
-    .hero-visual {
-      aspect-ratio: 1/1; border-radius: 50%; border: 2px solid var(--gold);
-      display: grid; place-items: center; position: relative;
-      background: var(--surface); overflow: hidden;
-      box-shadow: 0 0 0 8px var(--gold-soft);
+    /* DISCO */
+    .disc-wrap {
+      display: grid; place-items: center;
+      margin: 6px 0 22px;
+      position: relative; z-index: 1;
     }
-    .hero-visual img {
-      width: 100%; height: 100%; object-fit: cover;
-      object-position: center 35%; transform: scale(1.08); display: block;
+    .disc {
+      width: 190px; height: 190px;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center, rgba(255,255,255,0.05) 0 2px, transparent 2px 6px),
+        radial-gradient(circle at center, var(--gold) 0 14%, var(--surface-2) 15% 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 8px var(--gold-soft), inset 0 0 30px rgba(0,0,0,0.4);
+      display: grid; place-items: center;
+      animation: spin 8s linear infinite;
+      animation-play-state: paused;
+    }
+    .disc.playing { animation-play-state: running; }
+    .disc-label {
+      width: 68px; height: 68px; border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      display: grid; place-items: center;
+      font-family: var(--font-title);
+      color: var(--pink); font-size: 14px; font-weight: bold;
+      letter-spacing: 1px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* EQUALIZER */
+    .equalizer {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 5px; height: 26px; margin-bottom: 16px;
+      position: relative; z-index: 1;
+    }
+    .equalizer span {
+      width: 5px; border-radius: 4px;
+      background: linear-gradient(to top, var(--pink), var(--gold));
+      height: 6px;
+      animation: eq 0.9s ease-in-out infinite;
+      animation-play-state: paused;
+      opacity: 0.5;
+      transition: opacity 0.3s;
+    }
+    .equalizer.playing span { animation-play-state: running; opacity: 1; }
+    .equalizer span:nth-child(1) { animation-delay: 0s; }
+    .equalizer span:nth-child(2) { animation-delay: 0.15s; }
+    .equalizer span:nth-child(3) { animation-delay: 0.3s; }
+    .equalizer span:nth-child(4) { animation-delay: 0.1s; }
+    .equalizer span:nth-child(5) { animation-delay: 0.25s; }
+    .equalizer span:nth-child(6) { animation-delay: 0.05s; }
+    .equalizer span:nth-child(7) { animation-delay: 0.2s; }
+    @keyframes eq {
+      0%, 100% { height: 6px; }
+      50% { height: 24px; }
     }
 
-    /* SECTIONS */
-    section { padding: 64px 0; }
-    .section-title { font-family: var(--font-title); font-size: clamp(26px, 3.5vw, 36px); text-align: center; margin-bottom: 10px; }
-    .section-subtitle { text-align: center; color: var(--text-muted); font-size: 15px; margin-bottom: 40px; }
-    .gold-line { width: 60px; height: 1px; background: var(--gold); margin: 0 auto 14px; }
+    /* INFO */
+    .track-info { text-align: center; margin-bottom: 18px; position: relative; z-index: 1; }
+    .track-title { font-family: var(--font-title); font-size: 20px; margin-bottom: 4px; color: var(--text); }
+    .track-artist { font-size: 13px; color: var(--text-muted); }
 
-    /* SOBRE */
-    .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: center; }
-    .about-photo {
-      aspect-ratio: 4/5; border-radius: var(--radius); background: var(--surface);
-      border: 1px solid var(--gold); display: grid; place-items: center;
-      color: var(--text-muted); font-size: 13px; overflow: hidden;
-    }
-    .about-photo img {
-      width: 100%; height: 100%; object-fit: cover;
-      object-position: center 25%; display: block;
-    }
-    .about-text p { color: var(--text-muted); margin-bottom: 14px; font-size: 16px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .badge {
-      font-size: 12px; padding: 6px 12px; border-radius: 999px;
-      background: var(--pink-soft); color: var(--pink); border: 1px solid transparent;
-    }
-
-    /* SERVIÇOS / TABELAS */
-    .service-category {
-      font-family: var(--font-title); font-size: 24px; font-weight: 400;
-      color: var(--gold); margin: 36px 0 16px;
-      border-bottom: 1px solid var(--border); padding-bottom: 8px;
-    }
-    .price-table {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); overflow: hidden; margin-bottom: 12px;
-    }
-    .price-header {
-      display: grid; grid-template-columns: 2fr 1fr 1.2fr;
-      padding: 12px 20px; background: var(--surface-2);
-      font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold);
-    }
-    .price-row {
-      display: grid; grid-template-columns: 2fr 1fr 1.2fr;
-      padding: 12px 20px; border-top: 1px solid var(--border);
-      font-size: 14px; color: var(--text-muted);
-    }
-    .price-table.two-cols .price-row { grid-template-columns: 1fr 1fr; }
-    .price-row span:last-child { text-align: right; color: var(--text); font-weight: 600; }
-
-    .price-note {
+    /* PROGRESS */
+    .progress-row {
       display: flex; align-items: center; gap: 10px;
-      background: var(--pink-soft); border-left: 4px solid var(--pink);
-      color: var(--text); font-size: 15px; font-weight: 700;
-      padding: 14px 18px; border-radius: 10px; margin: 14px 0 28px;
+      font-size: 12px; color: var(--text-muted);
+      margin-bottom: 18px; position: relative; z-index: 1;
     }
-
-    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-    .service-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 26px;
-      transition: transform 0.25s, border-color 0.25s;
-    }
-    .service-card:hover { transform: translateY(-5px); border-color: var(--gold); }
-    .service-icon {
-      width: 44px; height: 44px; border-radius: 50%;
-      display: grid; place-items: center; background: var(--gold-soft);
-      color: var(--gold); font-size: 20px; margin-bottom: 16px;
-    }
-    .service-card h3 { font-family: var(--font-title); font-size: 20px; font-weight: 400; margin-bottom: 8px; }
-    .service-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 14px; }
-    .service-meta {
-      font-size: 13px; color: var(--gold); border-top: 1px solid var(--border);
-      padding-top: 12px; display: flex; justify-content: space-between;
-    }
-
-    .two-col-tables { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .two-col-tables h4 { font-family: var(--font-title); font-size: 18px; margin-bottom: 10px; color: var(--text); }
-
-    /* GALERIA */
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-    .gallery-item {
-      aspect-ratio: 1/1; border-radius: var(--radius); background: var(--surface);
-      border: 1px solid var(--border); display: grid; place-items: center;
-      color: var(--text-muted); font-size: 13px; transition: border-color 0.25s;
+    .progress-bar {
+      flex: 1; height: 8px; border-radius: 999px;
+      background: var(--surface-2);
+      position: relative; cursor: pointer;
+      border: 1px solid var(--border);
       overflow: hidden;
     }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .gallery-item:hover { border-color: var(--pink); }
-
-    /* FAQ */
-    .faq-list { max-width: 720px; margin: 0 auto; display: grid; gap: 12px; }
-    details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; }
-    summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    summary::after { content: "+"; color: var(--gold); font-size: 20px; }
-    details[open] summary::after { content: "−"; }
-    details p { margin-top: 12px; color: var(--text-muted); font-size: 14px; }
-
-    /* LOCALIZAÇÃO */
-    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
-    .location-info h3 { font-family: var(--font-title); font-size: 22px; font-weight: 400; margin-bottom: 12px; }
-    .location-info p { color: var(--text-muted); font-size: 15px; margin-bottom: 10px; }
-
-    .map-box {
-      width: 100%; height: 100%; min-height: 340px;
-      border-radius: var(--radius); overflow: hidden;
-      border: 1px solid var(--border); background: var(--surface);
-    }
-    .map-box iframe {
-      width: 100%; height: 100%; min-height: 340px;
-      border: 0; display: block;
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--pink), var(--gold));
+      border-radius: 999px;
+      transition: width 0.1s linear;
     }
 
-    /* FOOTER */
-    footer { border-top: 1px solid var(--border); padding: 36px 0; margin-top: 40px; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 13px; color: var(--text-muted); }
-    .footer-links { display: flex; gap: 18px; }
-    .footer-links a { color: var(--text-muted); text-decoration: none; }
-    .footer-links a:hover { color: var(--gold); }
+    /* CONTROLS */
+    .controls {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; position: relative; z-index: 1;
+    }
+    .ctrl {
+      width: 46px; height: 46px; border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+      display: grid; place-items: center;
+      font-size: 18px;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+    .ctrl:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .ctrl:active { transform: scale(0.94); }
+    .ctrl-play {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      color: #17130C;
+      border: none;
+      font-size: 24px;
+      box-shadow: 0 8px 24px rgba(232, 122, 154, 0.35);
+    }
+    .ctrl-play:hover { transform: scale(1.05); }
 
-    @media (max-width: 900px) {
-      nav.desktop-nav { display: none; }
+    /* PLAYLIST */
+    .playlist {
+      width: 100%; max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .playlist-header {
+      padding: 14px 20px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .playlist-item {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .playlist-item:first-of-type { border-top: none; }
+    .playlist-item:hover { background: var(--gold-soft); }
+    .playlist-item.active {
+      background: var(--pink-soft);
+      border-left: 3px solid var(--pink);
+    }
+    .playlist-item .num { font-size: 12px; color: var(--text-muted); width: 18px; }
+    .playlist-item .meta { flex: 1; }
+    .playlist-item .meta strong { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+    .playlist-item .meta span { font-size: 12px; color: var(--text-muted); }
+    .playlist-item .icon { color: var(--gold); font-size: 16px; }
+
+    /* RESPONSIVO */
+    @media (max-width: 760px) {
       .hamburger { display: flex; }
-      .hero { padding: 56px 0 40px; }
-      .hero-inner, .about-grid, .location-grid, .two-col-tables { grid-template-columns: 1fr; }
-      .hero-visual { max-width: 320px; margin: 0 auto; }
-      .about-photo { max-width: 360px; margin: 0 auto; }
-      .map-box, .map-box iframe { min-height: 280px; }
+      .back-btn { display: none; }
+      .brand-logo { height: 38px; max-width: 150px; }
     }
-    @media (max-width: 700px) {
-      .price-header, .price-row { grid-template-columns: 1.5fr 1fr 1fr; font-size: 13px; padding: 10px 14px; }
-      .price-table.two-cols .price-row { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 520px) {
+      .player { padding: 26px 18px 20px; }
+      .disc { width: 150px; height: 150px; }
+      .disc-label { width: 56px; height: 56px; font-size: 12px; }
+      .ctrl-play { width: 58px; height: 58px; font-size: 22px; }
       .mobile-menu { right: 12px; width: 210px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
   <header>
-    <div class="container header-inner">
-      <a href="#inicio" class="brand">
-        <span class="brand-mark">
-          <img src="perfil.jfif" alt="Gaby Desiree" />
-        </span>
-        <span class="brand-name">Gaby <span>Desiree</span></span>
+    <div class="header-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Gaby Desiree" class="brand-logo" />
       </a>
 
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <ul>
-          <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#combos">Combos</a></li>
-          <li><a href="#galeria">Galeria</a></li>
-          <li><a href="#diferenciais">Diferenciais</a></li>
-          <li><a href="#faq">Dúvidas</a></li>
-          <li><a href="#local">Localização</a></li>
-          <li><a href="music.html">🎵 Música</a></li>
-        </ul>
-      </nav>
-
       <div class="header-actions">
-        <a href="https://instagram.com/gabydesiree" class="icon-btn" target="_blank" rel="noopener" aria-label="Instagram">
-          <img src="Instagram.png" alt="Instagram" />
-        </a>
-        <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">☀️</button>
-        <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">Agendar</a>
-
-        <!-- HAMBÚRGUER -->
+        <a href="index.html" class="back-btn">← Voltar ao site</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">☀️</button>
         <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
 
-      <!-- MENU MOBILE -->
-      <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
-        <a href="#inicio">🏠 Início</a>
-        <a href="#sobre">✨ Sobre</a>
-        <a href="#servicos">💅 Serviços e Valores</a>
-        <a href="#combos">🎀 Combos</a>
-        <a href="#galeria">📸 Galeria</a>
-        <a href="#diferenciais">🌟 Diferenciais</a>
-        <a href="#faq">❓ Dúvidas</a>
-        <a href="#local">📍 Localização</a>
-        <a href="music.html">🎵 Música</a>
+      <nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+        <a href="index.html">🏠 Início</a>
+        <a href="index.html#sobre">✨ Sobre</a>
+        <a href="index.html#servicos">💅 Serviços e Valores</a>
+        <a href="index.html#combos">🎀 Combos</a>
+        <a href="index.html#galeria">📸 Galeria</a>
+        <a href="index.html#faq">❓ Dúvidas</a>
+        <a href="index.html#local">📍 Localização</a>
+        <a href="music.html" class="active">🎵 Música</a>
       </nav>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section class="hero" id="inicio">
-    <div class="container hero-inner">
-      <div>
-        <p class="eyebrow">Estética • Beleza • Cílios • Sobrancelhas</p>
-        <h1>Realce sua beleza com <span>perfeição</span></h1>
-        <p>Cílios, sobrancelhas, penteados, tranças, babyliss, maquiagem, depilação na cera e combos especiais. Atendimento no salão ou em domicílio, com hora marcada.</p>
-        <div class="hero-buttons">
-          <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
-          <a href="#servicos" class="btn btn-outline">Ver serviços e valores</a>
+  <main>
+    <div class="title-wrap">
+      <p class="eyebrow">Música • Ambiente • Beleza</p>
+      <h1>Playlist <span>Gaby Desiree</span></h1>
+    </div>
+
+    <section class="player" aria-label="Player de música">
+      <div class="disc-wrap">
+        <div class="disc" id="disc">
+          <div class="disc-label">GD</div>
         </div>
       </div>
 
-      <div class="hero-visual" aria-label="Foto da Gaby Desiree">
-        <img src="perfil.jfif" alt="Gaby Desiree — Estética e Beleza" />
+      <div class="equalizer" id="equalizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span>
       </div>
-    </div>
-  </section>
 
-  <!-- SOBRE -->
-  <section id="sobre">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Sobre a Gaby</h2>
-      <p class="section-subtitle">Cuidado e técnica em cada detalhe</p>
-      <div class="about-grid">
-        <div class="about-photo">
-          <img src="perfil.jfif" alt="Gaby Desiree" />
+      <div class="track-info">
+        <div class="track-title" id="trackTitle">Carregando...</div>
+        <div class="track-artist" id="trackArtist">—</div>
+      </div>
+
+      <div class="progress-row">
+        <span id="currentTime">0:00</span>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
-        <div class="about-text">
-          <p>Olá, eu sou a Gaby Desiree, profissional de estética e beleza. Meu trabalho é realçar a sua beleza natural com técnica, cuidado e atenção aos detalhes.</p>
-          <p>Cada pessoa é única — por isso cada procedimento é pensado de acordo com o seu estilo. Atendimento com hora marcada, no salão ou em domicílio.</p>
-          <div class="badges">
-            <span class="badge">Cílios</span>
-            <span class="badge">Sobrancelhas</span>
-            <span class="badge">Penteados, tranças e babyliss</span>
-            <span class="badge">Depilação na cera</span>
-            <span class="badge">Combos com make</span>
-            <span class="badge">Atendimento em domicílio (taxa de localização)</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVIÇOS -->
-  <section id="servicos">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Serviços e Valores</h2>
-      <p class="section-subtitle">Confira a tabela completa de procedimentos</p>
-
-      <h3 class="service-category">Cílios</h3>
-      <div class="price-table">
-        <div class="price-header">
-          <span>Procedimento</span>
-          <span>Aplicação</span>
-          <span>Manutenção (até 21 dias)</span>
-        </div>
-        <div class="price-row"><span>Tufinho</span><span>R$ 100,00</span><span>—</span></div>
-        <div class="price-row"><span>Serena</span><span>R$ 120,00</span><span>R$ 80,00</span></div>
-        <div class="price-row"><span>Clássico</span><span>R$ 130,00</span><span>R$ 80,00</span></div>
-        <div class="price-row"><span>Híbrido</span><span>R$ 140,00</span><span>R$ 90,00</span></div>
-        <div class="price-row"><span>Egípcio</span><span>R$ 150,00</span><span>R$ 90,00</span></div>
-        <div class="price-row"><span>Brasileiro</span><span>R$ 160,00</span><span>R$ 100,00</span></div>
-        <div class="price-row"><span>Fox</span><span>R$ 160,00</span><span>R$ 100,00</span></div>
-        <div class="price-row"><span>Volume</span><span>R$ 170,00</span><span>R$ 100,00</span></div>
-        <div class="price-row"><span>Mega Volume</span><span>R$ 200,00</span><span>R$ 120,00</span></div>
-        <div class="price-row"><span>Lash Lifting</span><span>R$ 140,00</span><span>—</span></div>
-        <div class="price-row"><span>Remoção</span><span>R$ 40,00</span><span>—</span></div>
-      </div>
-      <p class="price-note">⚠️ Após 21 dias, é cobrado o valor integral.</p>
-
-      <h3 class="service-category">Sobrancelhas</h3>
-      <div class="price-table two-cols">
-        <div class="price-row"><span>Designer</span><span>R$ 40,00</span></div>
-        <div class="price-row"><span>Designer com henna</span><span>R$ 70,00</span></div>
-        <div class="price-row"><span>Brow lamination</span><span>R$ 130,00</span></div>
-        <div class="price-row"><span>Dermaplaning</span><span>R$ 120,00</span></div>
+        <span id="duration">0:00</span>
       </div>
 
-      <h3 class="service-category">Penteados e Cabelo</h3>
-      <div class="price-table two-cols">
-        <div class="price-row"><span>Tranças (a partir de)</span><span>R$ 130,00</span></div>
-        <div class="price-row"><span>Penteados (a partir de)</span><span>R$ 130,00</span></div>
-        <div class="price-row"><span>Babyliss (sem lavagem)</span><span>R$ 100,00</span></div>
-        <div class="price-row"><span>Babyliss (com lavagem e escova)</span><span>R$ 130,00</span></div>
+      <div class="controls">
+        <button class="ctrl" id="prevBtn" aria-label="Anterior">⏮</button>
+        <button class="ctrl" id="backBtn" aria-label="Voltar 10 segundos">↺ 10</button>
+        <button class="ctrl ctrl-play" id="playBtn" aria-label="Play/Pause">▶</button>
+        <button class="ctrl" id="forwardBtn" aria-label="Avançar 10 segundos">10 ↻</button>
+        <button class="ctrl" id="nextBtn" aria-label="Próxima">⏭</button>
       </div>
+    </section>
 
-      <h3 class="service-category">Depilação na Cera</h3>
-      <div class="two-col-tables">
-        <div>
-          <h4>Cera Corporal</h4>
-          <div class="price-table two-cols">
-            <div class="price-row"><span>Pernas inteiras</span><span>R$ 100,00</span></div>
-            <div class="price-row"><span>Meia perna</span><span>R$ 60,00</span></div>
-            <div class="price-row"><span>Coxas</span><span>R$ 70,00</span></div>
-            <div class="price-row"><span>Glúteos</span><span>R$ 70,00</span></div>
-            <div class="price-row"><span>Braços</span><span>R$ 70,00</span></div>
-            <div class="price-row"><span>Axilas</span><span>R$ 35,00</span></div>
-            <div class="price-row"><span>Abdômen</span><span>R$ 50,00</span></div>
-            <div class="price-row"><span>Costas</span><span>R$ 70,00</span></div>
-            <div class="price-row"><span>Peito</span><span>R$ 60,00</span></div>
-          </div>
-        </div>
-        <div>
-          <h4>Cera Facial</h4>
-          <div class="price-table two-cols">
-            <div class="price-row"><span>Buço</span><span>R$ 30,00</span></div>
-            <div class="price-row"><span>Nariz</span><span>R$ 30,00</span></div>
-            <div class="price-row"><span>Queixo</span><span>R$ 30,00</span></div>
-            <div class="price-row"><span>Rosto completo</span><span>R$ 60,00</span></div>
-            <div class="price-row"><span>Sobrancelhas</span><span>R$ 40,00</span></div>
-          </div>
-        </div>
-      </div>
-      <p class="price-note">✨ Fazendo a partir de 3 áreas, ganha 10% OFF.</p>
-    </div>
-  </section>
+    <section class="playlist" aria-label="Lista de músicas">
+      <div class="playlist-header">Playlist</div>
+      <div id="playlistList"></div>
+    </section>
 
-  <!-- COMBOS -->
-  <section id="combos">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Combos Especiais</h2>
-      <p class="section-subtitle">Make + cílios + cabelo em um só pacote</p>
-
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon">✦</div>
-          <h3>Make básica + Cílios + Babyliss</h3>
-          <p>Combo completo para arrasar no visual.</p>
-          <div class="service-meta"><span>Combo</span><span>R$ 250,00</span></div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">✧</div>
-          <h3>Make básica + Cílios + Penteado simples</h3>
-          <p>Ideal para eventos e ocasiões especiais.</p>
-          <div class="service-meta"><span>Combo</span><span>R$ 280,00</span></div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">❖</div>
-          <h3>Make glam + Babyliss</h3>
-          <p>Maquiagem com mais destaque e cabelo modelado.</p>
-          <div class="service-meta"><span>Combo</span><span>R$ 300,00</span></div>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">✶</div>
-          <h3>Make glam + Penteado elaborado</h3>
-          <p>Produção completa para o seu grande dia.</p>
-          <div class="service-meta"><span>Combo</span><span>R$ 350,00</span></div>
-        </article>
-      </div>
-      <p class="price-note">⚠️ Tem acréscimo para cabelos longos e volumosos.</p>
-    </div>
-  </section>
-
-  <!-- GALERIA -->
-  <section id="galeria">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Galeria de Resultados</h2>
-      <p class="section-subtitle">Cílios, sobrancelhas, cabelo e estética feitos com cuidado</p>
-      <div class="gallery-grid">
-        <div class="gallery-item">Foto 1</div>
-        <div class="gallery-item">Foto 2</div>
-        <div class="gallery-item">Foto 3</div>
-        <div class="gallery-item">Foto 4</div>
-        <div class="gallery-item">Foto 5</div>
-        <div class="gallery-item">Foto 6</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DIFERENCIAIS -->
-  <section id="diferenciais">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Por que escolher meu trabalho</h2>
-      <p class="section-subtitle">Cuidado e técnica em cada etapa</p>
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-icon">✦</div>
-          <h3>Atendimento personalizado</h3>
-          <p>Cada formato de olho, rosto e estilo recebe uma técnica pensada sob medida para você.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">✧</div>
-          <h3>Resultado natural</h3>
-          <p>Realce sem exageros, respeitando o seu estilo e a sua essência.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">❖</div>
-          <h3>Cuidado e higiene</h3>
-          <p>Materiais esterilizados e produtos de qualidade para a sua segurança.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-icon">✶</div>
-          <h3>Atendimento em domicílio</h3>
-          <p>Comodidade para você: atendimento em casa mediante taxa de localização combinada conforme a região.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section id="faq">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Dúvidas frequentes</h2>
-      <p class="section-subtitle">Tudo o que você precisa saber antes de agendar</p>
-      <div class="faq-list">
-        <details>
-          <summary>O procedimento de cílios dói?</summary>
-          <p>Não dói. O procedimento é confortável e você pode até relaxar durante o atendimento.</p>
-        </details>
-        <details>
-          <summary>Qual a diferença entre os tipos de cílios?</summary>
-          <p>Cada tipo tem uma técnica e um efeito: do mais natural ao mais volumoso. Me chame no WhatsApp que te ajudo a escolher o ideal para o seu olhar.</p>
-        </details>
-        <details>
-          <summary>Quanto tempo dura o efeito dos cílios?</summary>
-          <p>Em média de 3 a 4 semanas, dependendo do seu ciclo de crescimento natural e dos cuidados em casa. A manutenção é recomendada em até 21 dias.</p>
-        </details>
-        <details>
-          <summary>E depois de 21 dias?</summary>
-          <p>Após 21 dias, é cobrado o valor integral do procedimento, conforme a tabela.</p>
-        </details>
-        <details>
-          <summary>Você atende em domicílio?</summary>
-          <p>Sim! O atendimento domiciliar é feito com hora marcada e inclui uma taxa de localização calculada conforme o endereço.</p>
-        </details>
-        <details>
-          <summary>Como faço para agendar?</summary>
-          <p>É só clicar no botão de WhatsApp. O atendimento é com hora marcada e o endereço é enviado após a confirmação.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- LOCALIZAÇÃO -->
-  <section id="local">
-    <div class="container">
-      <div class="gold-line"></div>
-      <h2 class="section-title">Localização</h2>
-      <p class="section-subtitle">Atendimento no salão e em domicílio</p>
-      <div class="location-grid">
-        <div class="location-info">
-          <h3>Studio Vitrine da Beleza</h3>
-          <p><strong>No salão:</strong> atendimento com hora marcada — endereço enviado após confirmação do agendamento.</p>
-          <p><strong>Em domicílio:</strong> disponível mediante taxa de localização combinada conforme a região.</p>
-          <p><strong>Horário:</strong> Segunda a sábado, das 9h às 20h (domingo fechado).</p>
-          <p><strong>Contato:</strong> (92) 99193-2442</p>
-          <p><strong>Instagram:</strong> @gabydesiree</p>
-          <div class="hero-buttons" style="margin-top:16px;">
-            <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
-            <a href="https://maps.app.goo.gl/SZnbAn7rBaWnyyu37" class="btn btn-outline" target="_blank" rel="noopener">Abrir rota no Maps</a>
-          </div>
-        </div>
-        <div class="map-box">
-          <iframe
-            src="https://www.google.com/maps?q=Studio+Vitrine+da+Beleza&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-            title="Localização Studio Vitrine da Beleza">
-          </iframe>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="container footer-inner">
-      <p>© 2025 Gaby Desiree. Todos os direitos reservados.</p>
-      <div class="footer-links">
-        <a href="#">Política de Privacidade</a>
-        <a href="#">Termos de Uso</a>
-        <a href="#">LGPD</a>
-        <a href="music.html">🎵 Música</a>
-      </div>
-    </div>
-  </footer>
+    <audio id="audio" preload="metadata"></audio>
+  </main>
 
   <script>
+    const playlist = [
+      {
+        title: "Shape of You",
+        artist: "Ed Sheeran",
+        src: "Ed_Sheeran_-_Shape_of_You_Official_Music_Video.mp3"
+      }
+    ];
+
+    const audio = document.getElementById('audio');
+    const playBtn = document.getElementById('playBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const backBtn = document.getElementById('backBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const disc = document.getElementById('disc');
+    const equalizer = document.getElementById('equalizer');
+    const trackTitle = document.getElementById('trackTitle');
+    const trackArtist = document.getElementById('trackArtist');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationEl = document.getElementById('duration');
+    const playlistList = document.getElementById('playlistList');
+
+    let currentIndex = 0;
+    let isPlaying = false;
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function renderPlaylist() {
+      playlistList.innerHTML = '';
+      playlist.forEach((track, i) => {
+        const item = document.createElement('div');
+        item.className = 'playlist-item' + (i === currentIndex ? ' active' : '');
+        item.innerHTML = `
+          <span class="num">${i + 1}</span>
+          <div class="meta">
+            <strong>${track.title}</strong>
+            <span>${track.artist}</span>
+          </div>
+          <span class="icon">${i === currentIndex && isPlaying ? '♫' : '▶'}</span>
+        `;
+        item.addEventListener('click', () => {
+          loadTrack(i);
+          playTrack();
+        });
+        playlistList.appendChild(item);
+      });
+    }
+
+    function loadTrack(index) {
+      currentIndex = (index + playlist.length) % playlist.length;
+      const track = playlist[currentIndex];
+      audio.src = track.src;
+      trackTitle.textContent = track.title;
+      trackArtist.textContent = track.artist;
+      progressFill.style.width = '0%';
+      currentTimeEl.textContent = '0:00';
+      durationEl.textContent = '0:00';
+      renderPlaylist();
+    }
+
+    function playTrack() {
+      audio.play().then(() => {
+        isPlaying = true;
+        playBtn.textContent = '⏸';
+        disc.classList.add('playing');
+        equalizer.classList.add('playing');
+        renderPlaylist();
+      }).catch((err) => {
+        console.error("Erro ao tocar:", err);
+        isPlaying = false;
+        playBtn.textContent = '▶';
+      });
+    }
+
+    function pauseTrack() {
+      audio.pause();
+      isPlaying = false;
+      playBtn.textContent = '▶';
+      disc.classList.remove('playing');
+      equalizer.classList.remove('playing');
+      renderPlaylist();
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (isPlaying) pauseTrack();
+      else playTrack();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      loadTrack(currentIndex - 1);
+      playTrack();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      loadTrack(currentIndex + 1);
+      playTrack();
+    });
+
+    backBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+
+    forwardBtn.addEventListener('click', () => {
+      if (!isNaN(audio.duration)) {
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+      }
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      durationEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+      if (audio.duration && isFinite(audio.duration)) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progressFill.style.width = pct + '%';
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      loadTrack(currentIndex + 1);
+      playTrack();
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      if (audio.duration && isFinite(audio.duration)) {
+        audio.currentTime = pct * audio.duration;
+      }
+    });
+
     // TEMA
     const toggle = document.getElementById('themeToggle');
     const html = document.documentElement;
@@ -688,13 +601,13 @@
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
 
-    hamburger.addEventListener('click', () => {
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
       const isOpen = mobileMenu.classList.toggle('open');
       hamburger.classList.toggle('active', isOpen);
       hamburger.setAttribute('aria-expanded', isOpen);
     });
 
-    // Fecha ao clicar fora
     document.addEventListener('click', (e) => {
       if (!mobileMenu.contains(e.target) && !hamburger.contains(e.target)) {
         mobileMenu.classList.remove('open');
@@ -703,7 +616,6 @@
       }
     });
 
-    // Fecha ao clicar em um link do menu
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.remove('open');
@@ -711,6 +623,9 @@
         hamburger.setAttribute('aria-expanded', 'false');
       });
     });
+
+    // Inicial
+    loadTrack(0);
   </script>
 </body>
 </html>
