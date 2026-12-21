@@ -80,7 +80,7 @@
       border: 1px solid var(--border); background: var(--surface);
       cursor: pointer; display: grid; place-items: center;
       transition: transform 0.2s, border-color 0.2s; overflow: hidden;
-      text-decoration: none;
+      text-decoration: none; font-size: 18px;
     }
     .icon-btn:hover { border-color: var(--gold); transform: rotate(15deg); }
     .icon-btn img { width: 22px; height: 22px; object-fit: contain; display: block; }
@@ -243,20 +243,27 @@
     .footer-links a { color: var(--text-muted); text-decoration: none; }
     .footer-links a:hover { color: var(--gold); }
 
-    /* BOTÕES FLUTUANTES COM IMAGEM */
+    /* BOTÕES FLUTUANTES */
     .float-actions {
       position: fixed; bottom: 22px; right: 22px;
       display: flex; flex-direction: column; gap: 12px; z-index: 200;
     }
     .float-btn {
       width: 56px; height: 56px; border-radius: 50%;
-      display: grid; place-items: center;
+      display: grid; place-items: center; position: relative;
       background: transparent; border: none;
       box-shadow: 0 8px 24px rgba(0,0,0,0.28);
       transition: transform 0.2s; overflow: hidden; text-decoration: none;
     }
     .float-btn:hover { transform: scale(1.08); }
     .float-btn img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .float-emoji {
+      position: absolute; bottom: -2px; right: -2px;
+      font-size: 16px; line-height: 1;
+      background: var(--surface); border-radius: 50%;
+      width: 22px; height: 22px; display: grid; place-items: center;
+      border: 1px solid var(--border);
+    }
 
     @media (max-width: 860px) {
       nav ul { display: none; }
@@ -295,10 +302,10 @@
       </nav>
       <div class="header-actions">
         <a href="https://instagram.com/gabydesiree" class="icon-btn" target="_blank" rel="noopener" aria-label="Instagram">
-          <img src="instagram.png" alt="Instagram" />
+          <img src="Instagram.png" alt="Instagram" />
         </a>
         <button class="icon-btn" id="themeToggle" aria-label="Alternar tema">☀️</button>
-        <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">Agendar</a>
+        <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">💬 Agendar</a>
       </div>
     </div>
   </header>
@@ -311,7 +318,7 @@
         <h1>Realce sua beleza com <span>perfeição</span></h1>
         <p>Cílios, sobrancelhas, penteados, tranças, babyliss, maquiagem, depilação na cera e combos especiais. Atendimento no salão ou em domicílio, com hora marcada.</p>
         <div class="hero-buttons">
-          <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+          <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">💬 Agendar pelo WhatsApp</a>
           <a href="#servicos" class="btn btn-outline">Ver serviços e valores</a>
         </div>
       </div>
@@ -557,7 +564,7 @@
           <p><strong>Horário:</strong> Segunda a sábado, com hora marcada.</p>
           <p><strong>Contato:</strong> (92) 99193-2442</p>
           <p><strong>Instagram:</strong> @gabydesiree</p>
-          <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-whatsapp" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-whatsapp" target="_blank" rel="noopener">💬 Falar no WhatsApp</a>
         </div>
         <div class="map-placeholder">Mapa ou imagem da região vai aqui</div>
       </div>
@@ -576,13 +583,15 @@
     </div>
   </footer>
 
-  <!-- BOTÕES FLUTUANTES -->
+  <!-- BOTÕES FLUTUANTES COM IMAGEM + EMOJI -->
   <div class="float-actions">
     <a href="https://instagram.com/gabydesiree" class="float-btn" target="_blank" rel="noopener" aria-label="Instagram">
-      <img src="instagram.png" alt="Instagram" />
+      <img src="Instagram.png" alt="Instagram" />
+      <span class="float-emoji">📸</span>
     </a>
     <a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="float-btn" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
       <img src="whatsapp.png" alt="WhatsApp" />
+      <span class="float-emoji">💬</span>
     </a>
   </div>
 
