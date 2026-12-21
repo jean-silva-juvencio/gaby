@@ -91,6 +91,31 @@ footer{border-top:1px solid var(--border);padding:36px 0;margin-top:40px}
 @media(max-width:700px){.price-header,.price-row{grid-template-columns:1.5fr 1fr 1fr;font-size:12px;padding:10px 12px}}
 @media(max-width:480px){.container{padding:0 14px}.header-actions{gap:6px}.header-actions .instagram{display:none}.header-actions .btn{padding:9px 12px}.brand-name{font-size:15px}}
 @media(max-width:360px){.brand-name{display:none}}
+.led{position:relative;width:100%;aspect-ratio:1;justify-self:center}
+.led::before,.led::after{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(var(--pink),var(--gold),#fff3d0,var(--pink),transparent 70%,var(--pink));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:ledGira 5s linear infinite}
+.led::after{opacity:.6;filter:blur(8px)}
+.led .hero-visual{position:relative;display:block;height:100%;max-width:none}
+@keyframes ledGira{to{transform:rotate(360deg)}}
+@media(max-width:900px){.led{max-width:300px;margin:14px auto}}
+@media(prefers-reduced-motion:reduce){.led::before,.led::after{animation:none}}
+#servicos .price-table{border-color:var(--gold);box-shadow:0 8px 28px var(--pink-soft)}
+#servicos .price-table::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--pink),var(--gold),#fff3d0,var(--gold),var(--pink));background-size:200% 100%;animation:ledFita 4s linear infinite}
+#servicos .service-category{color:var(--pink);border-bottom-color:var(--gold)}
+#servicos .price-header{background:linear-gradient(90deg,var(--pink-soft),var(--gold-soft))}
+#servicos .price-row span:last-child{color:var(--gold)}
+#servicos .price-row:hover{background:var(--pink-soft)}
+@keyframes ledFita{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){#servicos .price-table::before{animation:none}}
+.service-card{position:relative;overflow:hidden;animation:bordaViva 4s ease-in-out infinite}
+.service-card::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,var(--gold-soft),transparent);transform:translateX(-120%) skewX(-15deg);animation:reflexo 5s ease-in-out infinite;pointer-events:none}
+.service-icon{animation:pulsaIcone 2s ease-in-out infinite}
+.service-card:nth-child(even),.service-card:nth-child(even)::after{animation-delay:1.2s}
+@keyframes bordaViva{50%{border-color:var(--gold);box-shadow:0 0 18px var(--pink-soft)}}
+@keyframes reflexo{40%,100%{transform:translateX(320%) skewX(-15deg)}}
+@keyframes pulsaIcone{50%{transform:scale(1.15)}}
+.surge{opacity:0;transform:translateY(24px)}
+.surge.visto{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+@media(prefers-reduced-motion:reduce){.service-card,.service-card::after,.service-icon{animation:none}}
 </style>
 </head>
 <body>
@@ -120,7 +145,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;margin-top:40px}
 <p>Cílios, sobrancelhas, penteados, tranças, babyliss, maquiagem, depilação na cera e combos especiais. Atendimento no salão ou em domicílio, com hora marcada.</p>
 <div class="hero-buttons"><a href="https://wa.me/5592991932442?text=Ol%C3%A1%2C%20Gaby!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">Agendar pelo WhatsApp</a><a href="#servicos" class="btn btn-outline">Ver serviços e valores</a></div>
 </div>
-<img src="perfil.jfif" alt="Gaby Desiree — Estética e Beleza" class="hero-visual">
+<div class="led"><img src="perfil.jfif" alt="Gaby Desiree — Estética e Beleza" class="hero-visual"></div>
 </div>
 </section>
 <section id="sobre"><div class="container">
@@ -359,6 +384,13 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
       const dados = await r.json();
       if (!r.ok || !dados.resposta) throw new Error(dados.erro);
       balao.textContent = dados.resposta;
+      if (dados.sugestoes) { // o Google exige mostrar as sugestões de pesquisa
+        const caixa = document.createElement('div');
+        caixa.style.flexShrink = '0';
+        caixa.attachShadow({ mode: 'open' }).innerHTML = dados.sugestoes;
+        caixa.shadowRoot.querySelectorAll('a').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+        el('iaMsgs').appendChild(caixa);
+      }
       historico.push({ role: 'model', text: dados.resposta });
     } catch (err) {
       historico.pop();
@@ -367,6 +399,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
     botao.disabled = false;
   };
 })();
+</script>
+<script>
+// Os blocos aparecem suavemente conforme a cliente rola a página
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const obs = new IntersectionObserver(itens => itens.forEach(i => {
+    if (i.isIntersecting) { i.target.classList.add('visto'); obs.unobserve(i.target); }
+  }));
+  document.querySelectorAll('.price-table, .service-card, .gallery-item, details').forEach(el => { el.classList.add('surge'); obs.observe(el); });
+}
 </script>
 </body>
 </html>
