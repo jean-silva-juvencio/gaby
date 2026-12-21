@@ -288,5 +288,85 @@ hamburger.onclick = e => { e.stopPropagation(); setMenu(!menu.classList.contains
 document.addEventListener('click', e => { if (!menu.contains(e.target) || e.target.closest('a')) setMenu(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 </script>
+<!-- GABY IA -->
+<style>
+#iaBtn{position:fixed;right:16px;bottom:16px;z-index:200;padding:13px 18px;border:0;border-radius:999px;font-weight:700;cursor:pointer;color:#17130C;background:linear-gradient(135deg,var(--pink),var(--gold))}
+#iaBox{position:fixed;right:16px;bottom:76px;z-index:200;width:min(350px,calc(100vw - 32px));height:min(460px,calc(100vh - 100px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--gold);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#iaBox[hidden]{display:none}
+.ia-top{padding:12px 16px;border-bottom:1px solid var(--border);font-size:12px;color:var(--muted)}
+.ia-top strong{display:block;font-size:15px;color:var(--text)}
+#iaMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.ia-msg{max-width:85%;padding:9px 12px;border-radius:12px;white-space:pre-wrap;background:var(--surface-2)}
+.ia-msg.user{align-self:flex-end;background:var(--pink-soft)}
+#iaBox a{color:var(--gold);font-size:13px;text-align:center}
+#iaQuick{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;flex-shrink:0}
+#iaQuick button{flex-shrink:0;padding:6px 10px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font-size:12px;cursor:pointer}
+#iaForm{display:flex;gap:8px;padding:10px}
+#iaInput{flex:1;min-width:0;padding:10px;font-size:16px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
+#iaForm button{padding:0 14px;border:0;border-radius:10px;background:var(--gold);color:#17130C;font-weight:700;cursor:pointer}
+#iaBtn{display:flex;align-items:center;gap:10px;padding:6px 20px 6px 6px;text-align:left;line-height:1.2;background:var(--surface);color:var(--text);border:2px solid var(--gold);box-shadow:0 8px 28px rgba(232,122,154,.45);transition:transform .2s;animation:iaPulso 2s ease-out 3}
+#iaBtn:hover{transform:translateY(-3px)}
+#iaBtn img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid var(--pink)}
+#iaBtn strong{display:block;font:bold 16px var(--serif);color:var(--pink)}
+#iaBtn small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+@keyframes iaPulso{0%{box-shadow:0 0 0 0 rgba(232,122,154,.7)}100%{box-shadow:0 0 0 16px rgba(232,122,154,0)}}
+#iaBox{bottom:88px;height:min(480px,calc(100vh - 110px))}
+#iaQuick{flex-wrap:wrap;overflow:visible}
+@media(prefers-reduced-motion:reduce){#iaBtn{animation:none}}
+</style>
+<button id="iaBtn" aria-expanded="false" aria-label="Conversar com a Gaby IA"><img src="perfil.jfif" alt=""><span><strong>Gaby IA ✨</strong><small>Tire suas dúvidas</small></span></button>
+<div id="iaBox" role="dialog" aria-label="Gaby IA" hidden>
+<div class="ia-top"><strong>Gaby IA</strong>Sou uma IA e posso errar. Não envie dados pessoais.</div>
+<div id="iaMsgs" aria-live="polite"></div>
+<div id="iaQuick"><button type="button">Quero fazer cílios</button><button type="button">Tenho um evento ✨</button><button type="button">Ver combos</button><button type="button">Horários</button></div>
+<a href="https://wa.me/5592991932442" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+<form id="iaForm"><input id="iaInput" maxlength="500" placeholder="Digite sua pergunta" aria-label="Sua pergunta" required><button>Enviar</button></form>
+</div>
+<script>
+(() => {
+  const URL_DA_IA = "https://gaby-ia.volksabel.workers.dev";
+  const el = id => document.getElementById(id);
+  const historico = [];
+  function mostrar(texto, tipo) {
+    const d = document.createElement('div');
+    d.className = 'ia-msg ' + tipo;
+    d.textContent = texto;
+    el('iaMsgs').appendChild(d);
+    el('iaMsgs').scrollTop = el('iaMsgs').scrollHeight;
+    return d;
+  }
+  mostrar('Oi, tudo bem? 💕 Sou a Gaby IA. Está procurando algo para o dia a dia ou para uma ocasião especial?', 'model');
+  el('iaBtn').onclick = () => {
+    el('iaBox').hidden = !el('iaBox').hidden;
+    el('iaBtn').setAttribute('aria-expanded', !el('iaBox').hidden);
+  };
+  el('iaQuick').onclick = e => {
+    if (e.target.tagName !== 'BUTTON' || el('iaForm').querySelector('button').disabled) return;
+    el('iaInput').value = e.target.textContent;
+    el('iaForm').requestSubmit();
+  };
+  el('iaForm').onsubmit = async e => {
+    e.preventDefault();
+    const botao = e.target.querySelector('button'), texto = el('iaInput').value.trim();
+    if (!texto || botao.disabled) return;
+    botao.disabled = true;
+    el('iaInput').value = '';
+    mostrar(texto, 'user');
+    historico.push({ role: 'user', text: texto });
+    const balao = mostrar('Digitando...', 'model');
+    try {
+      const r = await fetch(URL_DA_IA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ historico: historico.slice(-9) }) });
+      const dados = await r.json();
+      if (!r.ok || !dados.resposta) throw new Error(dados.erro);
+      balao.textContent = dados.resposta;
+      historico.push({ role: 'model', text: dados.resposta });
+    } catch (err) {
+      historico.pop();
+      balao.textContent = 'Não consegui responder agora. Fale com a Gaby pelo WhatsApp: (92) 99193-2442.';
+    }
+    botao.disabled = false;
+  };
+})();
+</script>
 </body>
 </html>
