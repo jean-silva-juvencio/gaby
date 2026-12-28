@@ -401,10 +401,16 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
 #iaBox{bottom:88px;height:min(480px,calc(100vh - 110px))}
 #iaQuick{flex-wrap:wrap;overflow:visible}
 @media(prefers-reduced-motion:reduce){#iaBtn{animation:none}}
+.ia-top{position:relative;padding-right:96px}
+.ia-acoes{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.ia-acoes button{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:17px;cursor:pointer}
+#iaBox.cheio{inset:0;width:100%;height:100vh;height:100dvh;border-radius:0;z-index:300}
+#iaBox.cheio #iaMsgs{font-size:16px;padding:16px max(12px,calc((100% - 760px)/2))}
+#iaBox.cheio #iaForm,#iaBox.cheio #iaQuick{width:100%;max-width:784px;margin:0 auto}
 </style>
 <button id="iaBtn" aria-expanded="false" aria-label="Conversar com a Gaby IA"><img src="perfil.jfif" alt=""><span><strong>Gaby IA ✨</strong><small>Tire suas dúvidas</small></span></button>
 <div id="iaBox" role="dialog" aria-label="Gaby IA" hidden>
-<div class="ia-top"><strong>Gaby IA</strong>Sou uma IA e posso errar. Não envie dados pessoais.</div>
+<div class="ia-top"><div class="ia-acoes"><button type="button" id="iaTela" aria-label="Expandir o chat">⛶</button><button type="button" id="iaFechar" aria-label="Fechar o chat">✕</button></div><strong>Gaby IA</strong>Sou uma IA e posso errar. Não envie dados pessoais.</div>
 <div id="iaMsgs" aria-live="polite"></div>
 <div id="iaQuick"><button type="button">Quero fazer cílios</button><button type="button">Tenho um evento ✨</button><button type="button">Ver combos</button><button type="button">Horários</button></div>
 <a href="https://wa.me/5592991932442" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
@@ -425,14 +431,29 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(fals
   }
   mostrar('Oi, tudo bem? 💕 Sou a Gaby IA. Está procurando algo para o dia a dia ou para uma ocasião especial?', 'model');
   el('iaBtn').onclick = () => {
-    el('iaBox').hidden = !el('iaBox').hidden;
-    el('iaBtn').setAttribute('aria-expanded', !el('iaBox').hidden);
+    if (!el('iaBox').hidden) return fechar();
+    el('iaBox').hidden = false;
+    el('iaBtn').setAttribute('aria-expanded', 'true');
   };
   el('iaQuick').onclick = e => {
     if (e.target.tagName !== 'BUTTON' || el('iaForm').querySelector('button').disabled) return;
     el('iaInput').value = e.target.textContent;
     el('iaForm').requestSubmit();
   };
+  function telaCheia(sim) {
+    el('iaBox').classList.toggle('cheio', sim);
+    el('iaTela').textContent = sim ? '🗗' : '⛶';
+    el('iaTela').setAttribute('aria-label', sim ? 'Diminuir o chat' : 'Expandir o chat');
+    document.body.style.overflow = sim ? 'hidden' : '';
+  }
+  el('iaTela').onclick = () => telaCheia(!el('iaBox').classList.contains('cheio'));
+  function fechar() {
+    telaCheia(false);
+    el('iaBox').hidden = true;
+    el('iaBtn').setAttribute('aria-expanded', 'false');
+  }
+  el('iaFechar').onclick = fechar;
+  el('iaBox').onkeydown = e => { if (e.key === 'Escape') fechar(); };
   el('iaForm').onsubmit = async e => {
     e.preventDefault();
     const botao = e.target.querySelector('button'), texto = el('iaInput').value.trim();
