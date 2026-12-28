@@ -117,6 +117,8 @@ footer{border-top:1px solid var(--border);padding:36px 0;margin-top:40px}
 .surge.visto{opacity:1;transform:none;transition:opacity .7s,transform .7s}
 @media(prefers-reduced-motion:reduce){.service-card,.service-card::after,.service-icon{animation:none}}
 footer{padding-bottom:110px}
+.gallery-item{aspect-ratio:4/5}
+.gallery-item img{object-fit:contain}
 </style>
 <style>
 .dev{width:100%;padding:20px 16px 4px;font-family:Consolas,'Courier New',monospace}
@@ -151,7 +153,7 @@ footer{padding-bottom:110px}
 <div class="container header-inner">
 <a href="#inicio" class="brand"><img src="perfil.jfif" alt="" class="brand-mark"><span class="brand-name">Gaby <span>Desiree</span></span></a>
 <nav class="desktop-nav" aria-label="Navegação principal">
-<a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#combos">Combos</a><a href="#galeria">Galeria</a><a href="#diferenciais">Diferenciais</a><a href="#faq">Dúvidas</a><a href="#local">Localização</a><a href="music.html">🎵 Música</a>
+<a href="#sobre">Sobre</a><a href="#servicos">Serviços</a><a href="#combos">Combos</a><a href="#galeria">Galeria</a><a href="#diferenciais">Diferenciais</a><a href="#faq">Dúvidas</a><a href="#local">Localização</a>
 </nav>
 <div class="header-actions">
 <a href="https://instagram.com/gabydesiree" class="icon-btn instagram" target="_blank" rel="noopener"><img src="Instagram.png" alt="Instagram"></a>
@@ -161,7 +163,7 @@ footer{padding-bottom:110px}
 </div>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
 <a href="#inicio">🏠 Início</a>
-<a href="#sobre">✨ Sobre</a><a href="#servicos">💅 Serviços e Valores</a><a href="#combos">🎀 Combos</a><a href="#galeria">📸 Galeria</a><a href="#diferenciais">🌟 Diferenciais</a><a href="#faq">❓ Dúvidas</a><a href="#local">📍 Localização</a><a href="music.html">🎵 Música</a>
+<a href="#sobre">✨ Sobre</a><a href="#servicos">💅 Serviços e Valores</a><a href="#combos">🎀 Combos</a><a href="#galeria">📸 Galeria</a><a href="#diferenciais">🌟 Diferenciais</a><a href="#faq">❓ Dúvidas</a><a href="#local">📍 Localização</a>
 </nav>
 </div>
 </header>
@@ -264,14 +266,11 @@ footer{padding-bottom:110px}
 <div class="gold-line"></div>
 <h2 class="section-title">Galeria de Resultados</h2>
 <p class="section-subtitle">Cílios, sobrancelhas, cabelo e estética feitos com cuidado</p>
-<!-- Troque "Foto 1" por <img src="foto1.jpg" alt="descrição"> -->
 <div class="gallery-grid">
-<div class="gallery-item">Foto 1</div>
-<div class="gallery-item">Foto 2</div>
-<div class="gallery-item">Foto 3</div>
-<div class="gallery-item">Foto 4</div>
-<div class="gallery-item">Foto 5</div>
-<div class="gallery-item">Foto 6</div>
+<div class="gallery-item"><img src="foto4.jpg" data-base="foto4" alt="Antes e depois de atendimento da Gaby Desiree"></div>
+<div class="gallery-item"><img src="foto2.jpg" data-base="foto2" alt="Antes e depois de atendimento da Gaby Desiree"></div>
+<div class="gallery-item"><img src="foto3.jpg" data-base="foto3" alt="Antes e depois de atendimento da Gaby Desiree"></div>
+<div class="gallery-item"><img src="foto1.jpg" data-base="foto1" alt="Antes e depois de atendimento da Gaby Desiree"></div>
 </div>
 </div></section>
 <section id="diferenciais"><div class="container">
@@ -317,7 +316,7 @@ footer{padding-bottom:110px}
 </div></section>
 <footer><div class="container footer-inner">
 <p>© 2026 Gaby Desiree. Todos os direitos reservados.</p>
-<div class="footer-links"><a href="music.html">🎵 Música</a></div>
+
 <div class="dev" aria-label="Desenvolvido por Jean Silva">
 <div class="term" aria-hidden="true"><div class="term-top"><i></i><i></i><i></i><span>&lt;/&gt; criado por</span></div>
 <div class="term-corpo"><p><em>$</em> whoami</p><p class="nome"><span id="devNome">Jean Silva</span><u></u></p><p id="devFrase">Desenvolvedor Web</p></div></div>
@@ -464,6 +463,15 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }));
   document.querySelectorAll('.price-table, .service-card, .gallery-item, details').forEach(el => { el.classList.add('surge'); obs.observe(el); });
 }
+</script>
+<script>
+// Se a foto não for .jpg, tenta as outras extensões
+document.querySelectorAll('img[data-base]').forEach(img => {
+  const tipos = ['jpeg', 'png', 'jfif', 'JPG', 'JPEG', 'PNG'];
+  const tentar = () => { const t = tipos.shift(); if (t) img.src = img.dataset.base + '.' + t; };
+  img.onerror = tentar;
+  if (img.complete && !img.naturalWidth) tentar();
+});
 </script>
 </body>
 </html>
